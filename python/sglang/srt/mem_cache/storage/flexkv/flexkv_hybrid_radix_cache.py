@@ -884,6 +884,18 @@ class FlexKVHybridRadixCache(FlexKVCacheLifecycleMixin, BasePrefixCache):
             )
             if uses_pp_stage:
                 pp_rank = getattr(getattr(self.flexkv_connector, "rank_info", None), "pp_rank", -1)
+                if loaded == 0:
+                    # The connector agrees the usable restore length across TP/CP/PP,
+                    # so a zero here means every stage found nothing to restore (a
+                    # prefetch that retreated with no CPU checkpoint, for example).
+                    # Recompute instead of killing the scheduler; a partial restore
+                    # still aborts below because its slots cannot be proven idle.
+                    logger.warning(
+                        "[FlexKV-PP] stage pp_rank=%s restored nothing for req=%s "
+                        "(expected=%d); falling back to a full recompute",
+                        pp_rank, req.rid, device_indices.numel(),
+                    )
+                    return 0, req.last_node
                 raise RuntimeError(
                     f"[FlexKV-PP] stage pp_rank={pp_rank} synchronous restore failed "
                     f"for req={req.rid} (loaded={loaded}, expected={device_indices.numel()}); "
