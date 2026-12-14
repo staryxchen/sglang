@@ -1,0 +1,108 @@
+{
+  "status": "passed_cpu_interpreter",
+  "rows": [
+    {
+      "local_rows": 128,
+      "global_rows": 1024,
+      "ranks": 8,
+      "block": 1024,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 4.281227913685143
+    },
+    {
+      "local_rows": 129,
+      "global_rows": 1032,
+      "ranks": 8,
+      "block": 1024,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 4.264015126973391
+    },
+    {
+      "local_rows": 736,
+      "global_rows": 5888,
+      "ranks": 8,
+      "block": 65536,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 2.4603920029476285
+    },
+    {
+      "local_rows": 928,
+      "global_rows": 7424,
+      "ranks": 8,
+      "block": 65536,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 2.9979487396776676
+    },
+    {
+      "local_rows": 1024,
+      "global_rows": 8192,
+      "ranks": 8,
+      "block": 65536,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 3.266345389187336
+    },
+    {
+      "local_rows": 4096,
+      "global_rows": 32768,
+      "ranks": 8,
+      "block": 65536,
+      "checks": {
+        "q_bytes": true,
+        "native_scale_bytes": true,
+        "native_shared_scales": true,
+        "ids": true,
+        "weights": true,
+        "packed_topk": true
+      },
+      "passed": true,
+      "elapsed_s": 12.92027734220028
+    }
+  ],
+  "scope": "Execute the unchanged Triton pack/unpack source with CPU interpretation.\n\nThis checks opaque byte transport, native scale swizzles and packed routing.\nIt does not execute CUDA, quantization, experts, collectives or model inference.\nLarge cases use a larger interpreter block; integrated GPU checks remain required.\n",
+  "cuda_available": false,
+  "triton": "3.7.1",
+  "torch": "2.14.1+cu130",
+  "kernel_sha256": "09f8f3ad5314c6df73984dccd626c6b595f14a97a69ba84484ec7d01cc77984b",
+  "probe_sha256": "653efbe4b55f356d043980a701dde97710e21b2358dff9ff8dc417bc0708eda1",
+  "finished_at_utc": "2026-10-22T20:10:43.791900+00:00"
+}

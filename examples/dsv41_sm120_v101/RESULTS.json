@@ -1,0 +1,72 @@
+{
+  "release": "V101",
+  "model": "DS V4.1 Flash",
+  "measurement_date_beijing": "2026-10-23",
+  "hardware": "8 x SM120 / 110 SM per GPU / NVML 73415 MiB per GPU / 350 W per GPU",
+  "topology": {
+    "pp": 1,
+    "tp": 8,
+    "cp": 8,
+    "ep": 8
+  },
+  "prefix_ratio": 0.92,
+  "seed": 20260924,
+  "output_tokens": 1,
+  "throughput_metric": "Nominal uncached suffix tokens divided by original measured wall time; cached prefix excluded",
+  "throughput_rounds": 1,
+  "requests_per_round": 360,
+  "single_request_ttft_trials_per_length": 5,
+  "single_request_ttft_definition": "Request dispatch to first generated-token SSE event; sequential, prefix cached",
+  "rows": [
+    {
+      "isl": 51200,
+      "suffix_tokens": 4096,
+      "requests": 85,
+      "suffix_tokens_s": 35935.21691213808,
+      "single_request_ttft_median_s": 0.15326935425400734,
+      "single_request_ttft_max_s": 0.15470461081713438
+    },
+    {
+      "isl": 61440,
+      "suffix_tokens": 4916,
+      "requests": 70,
+      "suffix_tokens_s": 36671.26534046048,
+      "single_request_ttft_median_s": 0.17913061287254095,
+      "single_request_ttft_max_s": 0.22501121927052736
+    },
+    {
+      "isl": 71680,
+      "suffix_tokens": 5735,
+      "requests": 60,
+      "suffix_tokens_s": 36813.55331339706,
+      "single_request_ttft_median_s": 0.22622484061867,
+      "single_request_ttft_max_s": 0.23026879969984293
+    },
+    {
+      "isl": 81920,
+      "suffix_tokens": 6554,
+      "requests": 55,
+      "suffix_tokens_s": 37670.1993767398,
+      "single_request_ttft_median_s": 0.24463808443397284,
+      "single_request_ttft_max_s": 0.31971814297139645
+    },
+    {
+      "isl": 92160,
+      "suffix_tokens": 7373,
+      "requests": 45,
+      "suffix_tokens_s": 38030.109291730565,
+      "single_request_ttft_median_s": 0.27141445875167847,
+      "single_request_ttft_max_s": 0.34977311082184315
+    },
+    {
+      "isl": 102400,
+      "suffix_tokens": 8192,
+      "requests": 45,
+      "suffix_tokens_s": 38169.20294484234,
+      "single_request_ttft_median_s": 0.2543038399890065,
+      "single_request_ttft_max_s": 0.25475110206753016
+    }
+  ],
+  "whole_model_task_accuracy_evaluated": false,
+  "verification_scope": "Startup, cache, eight-rank actual MegaMoE and bounded replay routes, source integrity and measurement audits"
+}

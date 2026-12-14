@@ -1,0 +1,373 @@
+{
+  "status": "passed_cpu_tail_layout_and_id_contract",
+  "at_utc": "2026-10-23T04:39:05.368216+00:00",
+  "cuda_available": false,
+  "cases": 20,
+  "rows": [
+    {
+      "extend_lens": [
+        1
+      ],
+      "cp": 4,
+      "tail_rows": 1,
+      "per_rank_rows": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        1
+      ],
+      "cp": 8,
+      "tail_rows": 1,
+      "per_rank_rows": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        127
+      ],
+      "cp": 4,
+      "tail_rows": 127,
+      "per_rank_rows": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        127
+      ],
+      "cp": 8,
+      "tail_rows": 127,
+      "per_rank_rows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        128
+      ],
+      "cp": 4,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        128
+      ],
+      "cp": 8,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        129
+      ],
+      "cp": 4,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        129
+      ],
+      "cp": 8,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        8192
+      ],
+      "cp": 4,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        8192
+      ],
+      "cp": 8,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        4096
+      ],
+      "cp": 4,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        4096
+      ],
+      "cp": 8,
+      "tail_rows": 128,
+      "per_rank_rows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192
+      ],
+      "cp": 4,
+      "tail_rows": 1024,
+      "per_rank_rows": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192
+      ],
+      "cp": 8,
+      "tail_rows": 1024,
+      "per_rank_rows": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        3,
+        129,
+        1,
+        515
+      ],
+      "cp": 4,
+      "tail_rows": 260,
+      "per_rank_rows": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        3,
+        129,
+        1,
+        515
+      ],
+      "cp": 8,
+      "tail_rows": 260,
+      "per_rank_rows": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "cp": 4,
+      "tail_rows": 1024,
+      "per_rank_rows": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "cp": 8,
+      "tail_rows": 1024,
+      "per_rank_rows": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        0,
+        257,
+        7
+      ],
+      "cp": 4,
+      "tail_rows": 135,
+      "per_rank_rows": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "passed": true
+    },
+    {
+      "extend_lens": [
+        0,
+        257,
+        7
+      ],
+      "cp": 8,
+      "tail_rows": 135,
+      "per_rank_rows": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "backend": "2efe8d34b06e6528d9a5e33f2ef4106601b27f5b9d11a593d0be4fb906431282",
+    "layout": "c61db505f34ad6ae6bbe98dfae01c239471d5f5e06dc0b2926cc527d53b8880b",
+    "model": "94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968"
+  },
+  "model_ast_delta_verified": true,
+  "scope": "Actual-image CPU checks of native tail layout and the CP-ID repair.\n\nExecutes extracted native Python layout/scatter bodies with CPU tensors. The\ncollective is a deterministic CPU delegate, not a CUDA or NCCL correctness test.\n"
+}

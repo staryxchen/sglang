@@ -1,0 +1,189 @@
+{
+  "status": "selected_operator_only_not_model_qualified",
+  "at_utc": "2026-10-22T18:29:09.751137+00:00",
+  "run": "official_0522_tc_head_tiles_v32",
+  "image": "sha256:0cab726f0c95b989afd929df0542dd4e741d3e5af94afa62f9e67fcdce6b6458",
+  "version": "0.5.22",
+  "kernel_sha256": "67e1b58020d2bcc86fb9f3cb9d1f9977d7ae4fc749220982b66109990ee6fbbb",
+  "ptxas_sha256": "daba837a68265cae38c832d13399b61dab811891de9b8914defddef143b849f2",
+  "source_integrity_passed": true,
+  "all_baseline_ptx_match_actual_v29": true,
+  "baseline_ptx_sha256": [
+    "c07af6dcd95ca5c2e07ea2b31cde19162dfd85a7d18aef306b077d32459d3ada",
+    "db317b21e8e0780fceaa9641cdf62e93de59b98f7c29b37cc6a64558a4c235ec",
+    "e00e585228fd91d8a16678c53127436911422770895f5be0e4a8782b3047e0d0"
+  ],
+  "timing_audit_passed": true,
+  "variants": [
+    {
+      "configuration": {
+        "HM": 32,
+        "TN": 32,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "complete": true,
+      "eligible": true,
+      "speedups": {
+        "warm": {
+          "geomean": 1.4382442936134525,
+          "minimum": 1.3793857567296868,
+          "maximum": 1.5122983848458762,
+          "all_abba_medians_faster": true
+        },
+        "evict256": {
+          "geomean": 1.465624128743272,
+          "minimum": 1.4154761698527276,
+          "maximum": 1.5270179846527483,
+          "all_abba_medians_faster": true
+        }
+      },
+      "edge_tensors_byte_exact": 48,
+      "edge_tensors_compared": 48,
+      "min_cosine": 1.0,
+      "ptx_sha256": [
+        "015c98612fa6298ae502d9f82695b9f597edf169dea927c026438f9a6fd44183",
+        "05095806ce2e4da1520c52721851e671a58eb132e47665e42bb4874dc420abe2",
+        "857cc9574c6d8792dd3251386bc1fe4ab47dd2e5351d2baf364379430046686b"
+      ]
+    },
+    {
+      "configuration": {
+        "HM": 32,
+        "TN": 64,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "complete": false,
+      "eligible": false,
+      "speedups": {},
+      "edge_tensors_byte_exact": 0,
+      "edge_tensors_compared": 0,
+      "min_cosine": null,
+      "ptx_sha256": []
+    },
+    {
+      "configuration": {
+        "HM": 64,
+        "TN": 32,
+        "num_stages": 1,
+        "num_warps": 16
+      },
+      "complete": false,
+      "eligible": false,
+      "speedups": {},
+      "edge_tensors_byte_exact": 0,
+      "edge_tensors_compared": 0,
+      "min_cosine": null,
+      "ptx_sha256": []
+    },
+    {
+      "configuration": {
+        "HM": 64,
+        "TN": 64,
+        "num_stages": 1,
+        "num_warps": 16
+      },
+      "complete": false,
+      "eligible": false,
+      "speedups": {},
+      "edge_tensors_byte_exact": 0,
+      "edge_tensors_compared": 0,
+      "min_cosine": null,
+      "ptx_sha256": []
+    },
+    {
+      "configuration": {
+        "HM": 16,
+        "TN": 64,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "complete": false,
+      "eligible": false,
+      "speedups": {},
+      "edge_tensors_byte_exact": 0,
+      "edge_tensors_compared": 0,
+      "min_cosine": null,
+      "ptx_sha256": []
+    },
+    {
+      "configuration": {
+        "HM": 32,
+        "TN": 32,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "complete": true,
+      "eligible": true,
+      "speedups": {
+        "warm": {
+          "geomean": 1.3131961497769766,
+          "minimum": 1.2662295005380286,
+          "maximum": 1.3778632902575108,
+          "all_abba_medians_faster": true
+        },
+        "evict256": {
+          "geomean": 1.335732615152936,
+          "minimum": 1.2934782113545429,
+          "maximum": 1.3898588555654319,
+          "all_abba_medians_faster": true
+        }
+      },
+      "edge_tensors_byte_exact": 48,
+      "edge_tensors_compared": 48,
+      "min_cosine": 1.0,
+      "ptx_sha256": [
+        "34051abcc8c535f423ac3ed51fe4c42ad0d9b4a490ce59f3e4627cef33517f24",
+        "43d4ad0a373787bfda546acfda83b5c46282bb58b0f9508d0903d7b29bd8202f",
+        "4eeff92e1df416d17475907b7eb5a143129c714eda6de5a2360c3da7758c0236"
+      ]
+    }
+  ],
+  "selected": {
+    "configuration": {
+      "HM": 32,
+      "TN": 32,
+      "num_stages": 1,
+      "num_warps": 8
+    },
+    "complete": true,
+    "eligible": true,
+    "speedups": {
+      "warm": {
+        "geomean": 1.4382442936134525,
+        "minimum": 1.3793857567296868,
+        "maximum": 1.5122983848458762,
+        "all_abba_medians_faster": true
+      },
+      "evict256": {
+        "geomean": 1.465624128743272,
+        "minimum": 1.4154761698527276,
+        "maximum": 1.5270179846527483,
+        "all_abba_medians_faster": true
+      }
+    },
+    "edge_tensors_byte_exact": 48,
+    "edge_tensors_compared": 48,
+    "min_cosine": 1.0,
+    "ptx_sha256": [
+      "015c98612fa6298ae502d9f82695b9f597edf169dea927c026438f9a6fd44183",
+      "05095806ce2e4da1520c52721851e671a58eb132e47665e42bb4874dc420abe2",
+      "857cc9574c6d8792dd3251386bc1fe4ab47dd2e5351d2baf364379430046686b"
+    ]
+  },
+  "fetch": {
+    "remote_archive": "/raid/dsv41_upstream_20261021/official_0522_tc_head_tiles_v32_evidence.tar.gz",
+    "archive_bytes": 3210977,
+    "archive_sha256": "d2b38e4908c5308da6f9fe3bb5531b72aa7bc7ac6c4e47cce7618bf5ef1c2b74",
+    "stop": {
+      "at_utc": "2026-10-22T18:24:51.780713+00:00",
+      "driver_rc": 0,
+      "gpu_compute_processes": ""
+    },
+    "at_utc": "2026-10-22T18:25:56.328004+00:00"
+  },
+  "scope": "Eight captured CP4 inputs,3edge cases, warm/256MiB-eviction ABBA21samples. Output metrics computed by frozen source; output tensors are not archived for separate numeric reproduction. Recorded byte-equality hashes are cross-checked. Selected baseline PTX matches actual model. This is operator evidence only; whole-model/task/six-length performance gates remain mandatory.",
+  "goal_met": false,
+  "adopted": false
+}

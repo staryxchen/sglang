@@ -1,0 +1,3138 @@
+{
+  "status": "terminal_independently_audited_k32_order_hardware_dense_operator_only",
+  "at_utc": "2026-10-23T00:21:38.132195+00:00",
+  "run": "official_0522_dense_mxfp8_k32_order_v61",
+  "source_integrity_passed": true,
+  "threshold": 0.97,
+  "rows": [
+    {
+      "file": "rank0_2048_1792_5120_32_32.pt",
+      "key": "2048_1792_5120_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2540479898452759,
+                "B1": 0.20579199492931366,
+                "B2": 0.20694400370121002,
+                "A2": 0.2537600100040436
+              },
+              "speedup": 1.2303457937622326,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.21299199759960175,
+                "B2": 0.21299199759960175,
+                "A2": 0.2682879865169525
+              },
+              "speedup": 1.2548076764991674,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case0_native.trace.json",
+            "sha256": "d54884f269af487798adaaa10cf44f7d1f47ee47b370e2fe4165f8b10a5c585e",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2518720030784607,
+                "B1": 0.2786239981651306,
+                "B2": 0.27849599719047546,
+                "A2": 0.2518399953842163
+              },
+              "speedup": 0.9041355590570052,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.28672000765800476,
+                "B2": 0.28672000765800476,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 0.9285714062980895,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2519040107727051,
+                "B1": 0.23254400491714478,
+                "B2": 0.23334400355815887,
+                "A2": 0.25196799635887146
+              },
+              "speedup": 1.0815303205175464,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.2396160066127777,
+                "B2": 0.2396160066127777,
+                "A2": 0.2682560086250305
+              },
+              "speedup": 1.1153178306104876,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.25196799635887146,
+                "B1": 0.23174400627613068,
+                "B2": 0.23155200481414795,
+                "A2": 0.2516799867153168
+              },
+              "speedup": 1.087097602867223,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.2457599937915802,
+                "B2": 0.24371199309825897,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.0878661408858628,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.25196799635887146,
+                "B1": 0.20294399559497833,
+                "B2": 0.20294399559497833,
+                "A2": 0.25171199440956116
+              },
+              "speedup": 1.2409334636675886,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2682879865169525,
+                "B1": 0.20479999482631683,
+                "B2": 0.20479999482631683,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.3050000018189893,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_2048_32768_1280_32_32.pt",
+      "key": "2048_32768_1280_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7571200132369995,
+                "B1": 0.7664960026741028,
+                "B2": 0.761568009853363,
+                "A2": 0.7552000284194946
+              },
+              "speedup": 0.989696785774746,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.749567985534668,
+                "B1": 0.8417279720306396,
+                "B2": 0.8437759876251221,
+                "A2": 0.7680000066757202
+              },
+              "speedup": 0.9003645369782033,
+              "both_candidate_repeats_faster": false
+            }
+          },
+          "actual_native_trace": {
+            "file": "case1_native.trace.json",
+            "sha256": "7ca1096e5e34e2e3c0901c0fa844489d4213b9fd9b0e53bb59caaca8da602425",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7580479979515076,
+                "B1": 1.024448037147522,
+                "B2": 1.0236480236053467,
+                "A2": 0.7551040053367615
+              },
+              "speedup": 0.7388090980127382,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7598080039024353,
+                "B1": 1.1161600351333618,
+                "B2": 1.1182080507278442,
+                "A2": 0.7720959782600403
+              },
+              "speedup": 0.6856094982094343,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.757311999797821,
+                "B1": 0.6447039842605591,
+                "B2": 0.6446719765663147,
+                "A2": 0.7551360130310059
+              },
+              "speedup": 1.173007764049593,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7475200295448303,
+                "B1": 0.7106559872627258,
+                "B2": 0.7106559872627258,
+                "A2": 0.7720959782600403
+              },
+              "speedup": 1.0691642897839095,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7574080228805542,
+                "B1": 0.606112003326416,
+                "B2": 0.6059520244598389,
+                "A2": 0.7545279860496521
+              },
+              "speedup": 1.2474060563381666,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.749567985534668,
+                "B1": 0.6737920045852661,
+                "B2": 0.6758400201797485,
+                "A2": 0.7700480222702026
+              },
+              "speedup": 1.1259483917992033,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7574719786643982,
+                "B1": 0.7616000175476074,
+                "B2": 0.7617279887199402,
+                "A2": 0.7540479898452759
+              },
+              "speedup": 0.9922485257874267,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7475200295448303,
+                "B1": 0.8458240032196045,
+                "B2": 0.8499199748039246,
+                "A2": 0.7741439938545227
+              },
+              "speedup": 0.8973430205973224,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_2048_5120_8192_32_32.pt",
+      "key": "2048_5120_8192_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6878399848937988,
+                "B1": 0.7816640138626099,
+                "B2": 0.7811200022697449,
+                "A2": 0.6828799843788147
+              },
+              "speedup": 0.8771013493374026,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7188479900360107,
+                "B1": 0.8294399976730347,
+                "B2": 0.8253440260887146,
+                "A2": 0.737280011177063
+              },
+              "speedup": 0.8799504831469914,
+              "both_candidate_repeats_faster": false
+            }
+          },
+          "actual_native_trace": {
+            "file": "case2_native.trace.json",
+            "sha256": "330927c49472893554785e403607702aa2415d81f5a97c0e5d264c9ea10fde7d",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6865280270576477,
+                "B1": 1.1843839883804321,
+                "B2": 1.1832959651947021,
+                "A2": 0.6839680075645447
+              },
+              "speedup": 0.5788350036721727,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7249919772148132,
+                "B1": 1.2001279592514038,
+                "B2": 1.2083200216293335,
+                "A2": 0.7383040189743042
+              },
+              "speedup": 0.6075680304517143,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6837760210037231,
+                "B1": 0.641759991645813,
+                "B2": 0.641215980052948,
+                "A2": 0.6840320229530334
+              },
+              "speedup": 1.0661213258309672,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7188479900360107,
+                "B1": 0.6758400201797485,
+                "B2": 0.681984007358551,
+                "A2": 0.737280011177063
+              },
+              "speedup": 1.072398169189123,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6873599886894226,
+                "B1": 0.6490560173988342,
+                "B2": 0.6490880250930786,
+                "A2": 0.6838399767875671
+              },
+              "speedup": 1.0562772085329137,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7229440212249756,
+                "B1": 0.6717439889907837,
+                "B2": 0.6840320229530334,
+                "A2": 0.737280011177063
+              },
+              "speedup": 1.0770392893354641,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6829439997673035,
+                "B1": 0.7783679962158203,
+                "B2": 0.776639997959137,
+                "A2": 0.6832320094108582
+              },
+              "speedup": 0.8785652641631695,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7208960056304932,
+                "B1": 0.839680016040802,
+                "B2": 0.8417279720306396,
+                "A2": 0.737280011177063
+              },
+              "speedup": 0.8672350953203628,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_8192_1152_5120_32_32.pt",
+      "key": "8192_1152_5120_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.45232000946998596,
+                "B1": 0.4620159864425659,
+                "B2": 0.4625599980354309,
+                "A2": 0.45046401023864746
+              },
+              "speedup": 0.9764303149387263,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.48947200179100037,
+                "B1": 0.46694400906562805,
+                "B2": 0.46694400906562805,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0504385647190992,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case3_native.trace.json",
+            "sha256": "8f2ed3c2fbc4623c4428f4530ccbf08e89573856e2229fb24268d3fed4734111",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.4505920112133026,
+                "B1": 0.6592000126838684,
+                "B2": 0.6573759913444519,
+                "A2": 0.44860801100730896
+              },
+              "speedup": 0.6829837544276474,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.6635519862174988,
+                "B2": 0.6635519862174988,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 0.7407407374138282,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.44995200634002686,
+                "B1": 0.4466240108013153,
+                "B2": 0.44652798771858215,
+                "A2": 0.45155200362205505
+              },
+              "speedup": 1.009351164702117,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.477183997631073,
+                "B2": 0.477183997631073,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0300428975473965,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.4504320025444031,
+                "B1": 0.4465920031070709,
+                "B2": 0.4477120041847229,
+                "A2": 0.4498560130596161
+              },
+              "speedup": 1.0066912462243647,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.48127999901771545,
+                "B2": 0.48127999901771545,
+                "A2": 0.4935680031776428
+              },
+              "speedup": 1.023404247809333,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.4504320025444031,
+                "B1": 0.4626240134239197,
+                "B2": 0.46406400203704834,
+                "A2": 0.45151999592781067
+              },
+              "speedup": 0.973307071445777,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.4689919948577881,
+                "B2": 0.4689919948577881,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0480349195132925,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_8192_5120_576_32_32.pt",
+      "key": "8192_5120_576_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21699200570583344,
+                "B1": 0.2231999933719635,
+                "B2": 0.22297599911689758,
+                "A2": 0.21695999801158905
+              },
+              "speedup": 0.9726027644310249,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.21299199759960175,
+                "B2": 0.21503999829292297,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.0143540719827553,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case4_native.trace.json",
+            "sha256": "e4ffde714895714a99ba7b677209dc67bbd40bf23a640120106132558e57b085",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21702399849891663,
+                "B1": 0.32767999172210693,
+                "B2": 0.32767999172210693,
+                "A2": 0.21689599752426147
+              },
+              "speedup": 0.6621093856581413,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.21913599967956543,
+                "B1": 0.32153600454330444,
+                "B2": 0.32153600454330444,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 0.6783439373848708,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2173440009355545,
+                "B1": 0.1966399997472763,
+                "B2": 0.19644799828529358,
+                "A2": 0.217056006193161
+              },
+              "speedup": 1.1050960835815766,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.1884160041809082,
+                "B2": 0.1884160041809082,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.1521738820965892,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21689599752426147,
+                "B1": 0.19923199713230133,
+                "B2": 0.1987520009279251,
+                "A2": 0.217056006193161
+              },
+              "speedup": 1.0903755071372319,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.19251200556755066,
+                "B2": 0.19251200556755066,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.1276595365896287,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21721599996089935,
+                "B1": 0.22329600155353546,
+                "B2": 0.22326399385929108,
+                "A2": 0.21715199947357178
+              },
+              "speedup": 0.9726979664466263,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.21299199759960175,
+                "B2": 0.21299199759960175,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.0192307759578012,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_2048_25600_6144_32_32.pt",
+      "key": "2048_25600_6144_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 2.650592088699341,
+                "B1": 12.513983726501465,
+                "B2": 12.49846363067627,
+                "A2": 2.6507198810577393
+              },
+              "speedup": 0.2119469516139044,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 2.8887040615081787,
+                "B1": 12.555264472961426,
+                "B2": 12.553215980529785,
+                "A2": 2.653183937072754
+              },
+              "speedup": 0.22071777735997403,
+              "both_candidate_repeats_faster": false
+            }
+          },
+          "actual_native_trace": {
+            "file": "case5_native.trace.json",
+            "sha256": "88e4e314ff6bc372da853e09760fc6854b54c8b45fb7b59a8ffd313ff428647b",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 2.6506879329681396,
+                "B1": 13.719903945922852,
+                "B2": 13.727231979370117,
+                "A2": 2.65231990814209
+              },
+              "speedup": 0.1932080584125145,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 2.8723199367523193,
+                "B1": 13.77791976928711,
+                "B2": 13.767680168151855,
+                "A2": 2.653183937072754
+              },
+              "speedup": 0.20059479141403677,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 2.6495039463043213,
+                "B1": 7.311168193817139,
+                "B2": 7.319744110107422,
+                "A2": 2.653791904449463
+              },
+              "speedup": 0.3624719867489904,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 2.8682239055633545,
+                "B1": 7.402495861053467,
+                "B2": 7.404543876647949,
+                "A2": 2.6572799682617188
+              },
+              "speedup": 0.3731673563187742,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 2.6522560119628906,
+                "B1": 7.2821760177612305,
+                "B2": 7.282015800476074,
+                "A2": 2.656928062438965
+              },
+              "speedup": 0.3645368133474929,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 2.8784639835357666,
+                "B1": 7.372799873352051,
+                "B2": 7.363584041595459,
+                "A2": 2.659327983856201
+              },
+              "speedup": 0.3757904245270671,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 2.654144048690796,
+                "B1": 13.074655532836914,
+                "B2": 13.057024002075195,
+                "A2": 2.656831979751587
+              },
+              "speedup": 0.20323898513093586,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 2.894848108291626,
+                "B1": 13.111295700073242,
+                "B2": 13.134847640991211,
+                "A2": 2.6572799682617188
+              },
+              "speedup": 0.2115407206462422,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank0_2048_4096_1280_32_32.pt",
+      "key": "2048_4096_1280_32_32",
+      "rank": 0,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11903999745845795,
+                "B1": 0.11472000181674957,
+                "B2": 0.11468800157308578,
+                "A2": 0.11875200271606445
+              },
+              "speedup": 1.0365462262031027,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.11059200018644333,
+                "B2": 0.1085439994931221,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.1588784906916703,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case6_native.trace.json",
+            "sha256": "9948fce4a344fb08941f7d57679491a922bd5e6239c6a987b23f9fe3388a030e",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11868800222873688,
+                "B1": 0.1719360053539276,
+                "B2": 0.17206400632858276,
+                "A2": 0.11868800222873688
+              },
+              "speedup": 0.690046501151158,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.16793599724769592,
+                "B2": 0.16793599724769592,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 0.7560975631397852,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11872000247240067,
+                "B1": 0.09830400347709656,
+                "B2": 0.09836799651384354,
+                "A2": 0.11878400295972824
+              },
+              "speedup": 1.2076147364295364,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.10035199671983719,
+                "B2": 0.10035199671983719,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.2653061466920712,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11881600320339203,
+                "B1": 0.10047999769449234,
+                "B2": 0.10041599720716476,
+                "A2": 0.11868800222873688
+              },
+              "speedup": 1.1822236951433114,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.10239999741315842,
+                "B2": 0.10239999741315842,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.2400000145519157,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11884800344705582,
+                "B1": 0.11481600254774094,
+                "B2": 0.11475200206041336,
+                "A2": 0.11868800222873688
+              },
+              "speedup": 1.0347086741518656,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.1085439994931221,
+                "B2": 0.11059200018644333,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.1588784906916703,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_2048_1792_5120_32_32.pt",
+      "key": "2048_1792_5120_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.25200000405311584,
+                "B1": 0.2067520022392273,
+                "B2": 0.20678399503231049,
+                "A2": 0.25200000405311584
+              },
+              "speedup": 1.218757282150925,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.2088959962129593,
+                "B2": 0.21094399690628052,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.2682927071655938,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case7_native.trace.json",
+            "sha256": "3b0efc37de0070d2bf8ff4528f884d5a87153cf34546ca6be192b4fddd38ab34",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.25200000405311584,
+                "B1": 0.278656005859375,
+                "B2": 0.27859199047088623,
+                "A2": 0.25283199548721313
+              },
+              "speedup": 0.9059377563757679,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.27852800488471985,
+                "B2": 0.27852800488471985,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 0.9558823387794945,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2519359886646271,
+                "B1": 0.23148800432682037,
+                "B2": 0.231455996632576,
+                "A2": 0.25203201174736023
+              },
+              "speedup": 1.0886154683235414,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2682879865169525,
+                "B1": 0.2396479994058609,
+                "B2": 0.2396160066127777,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.1153101015913913,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2519359886646271,
+                "B1": 0.23343999683856964,
+                "B2": 0.2330559939146042,
+                "A2": 0.25200000405311584
+              },
+              "speedup": 1.0802579286997107,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.24371199309825897,
+                "B2": 0.24371199309825897,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.092437008700884,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2519359886646271,
+                "B1": 0.20476800203323364,
+                "B2": 0.20492799580097198,
+                "A2": 0.2518079876899719
+              },
+              "speedup": 1.2295555216979503,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2662400007247925,
+                "B1": 0.20684799551963806,
+                "B2": 0.20684799551963806,
+                "A2": 0.2662400007247925
+              },
+              "speedup": 1.2871287442546948,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_2048_32768_1280_32_32.pt",
+      "key": "2048_32768_1280_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7554559707641602,
+                "B1": 0.7636160254478455,
+                "B2": 0.7635840177536011,
+                "A2": 0.7563520073890686
+              },
+              "speedup": 0.9899213825217346,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.749567985534668,
+                "B1": 0.8478400111198425,
+                "B2": 0.8499199748039246,
+                "A2": 0.7782400250434875
+              },
+              "speedup": 0.8998963476847764,
+              "both_candidate_repeats_faster": false
+            }
+          },
+          "actual_native_trace": {
+            "file": "case8_native.trace.json",
+            "sha256": "27c0d52434c003375adc1362d3b6858b9dc66e4b0650ee3cb410796996229764",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7560639977455139,
+                "B1": 1.0245440006256104,
+                "B2": 1.0256320238113403,
+                "A2": 0.7574080228805542
+              },
+              "speedup": 0.738215647137772,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7720959782600403,
+                "B1": 1.1223039627075195,
+                "B2": 1.124351978302002,
+                "A2": 0.7762240171432495
+              },
+              "speedup": 0.689166492804217,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7572159767150879,
+                "B1": 0.6467519998550415,
+                "B2": 0.6465280055999756,
+                "A2": 0.7573440074920654
+              },
+              "speedup": 1.1710998220174933,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.749567985534668,
+                "B1": 0.7086079716682434,
+                "B2": 0.7147520184516907,
+                "A2": 0.7782400250434875
+              },
+              "speedup": 1.0733813098465839,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7559999823570251,
+                "B1": 0.6079679727554321,
+                "B2": 0.6080319881439209,
+                "A2": 0.7565119862556458
+              },
+              "speedup": 1.2438421194471239,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.749567985534668,
+                "B1": 0.6737920045852661,
+                "B2": 0.6778879761695862,
+                "A2": 0.7741439938545227
+              },
+              "speedup": 1.1272727280744856,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7573760151863098,
+                "B1": 0.7636479735374451,
+                "B2": 0.7636479735374451,
+                "A2": 0.757311999797821
+              },
+              "speedup": 0.9917449318745942,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7516160011291504,
+                "B1": 0.8499199748039246,
+                "B2": 0.8540160059928894,
+                "A2": 0.7782400250434875
+              },
+              "speedup": 0.8978365639401718,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_2048_4096_1280_32_32.pt",
+      "key": "2048_4096_1280_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11881600320339203,
+                "B1": 0.11456000059843063,
+                "B2": 0.11481600254774094,
+                "A2": 0.11875200271606445
+              },
+              "speedup": 1.0357142973149833,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.10857599973678589,
+                "B2": 0.1085439994931221,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.1696388976860477,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case9_native.trace.json",
+            "sha256": "abb981d9ffa621da754ba558f72d8f83ad312a87f70820a421a0138d31ce775c",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11868800222873688,
+                "B1": 0.17209599912166595,
+                "B2": 0.17209599912166595,
+                "A2": 0.11872000247240067
+              },
+              "speedup": 0.6897545727756815,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.16793599724769592,
+                "B2": 0.1658879965543747,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 0.760736200152938,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11881600320339203,
+                "B1": 0.09824000298976898,
+                "B2": 0.09827200323343277,
+                "A2": 0.11859200149774551
+              },
+              "speedup": 1.2081094140959785,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.10035199671983719,
+                "B2": 0.10035199671983719,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.2653061466920712,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11884800344705582,
+                "B1": 0.10035199671983719,
+                "B2": 0.10038399696350098,
+                "A2": 0.11865600198507309
+              },
+              "speedup": 1.1831660135988986,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.10239999741315842,
+                "B2": 0.10239999741315842,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.2400000145519157,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.11872000247240067,
+                "B1": 0.11478400230407715,
+                "B2": 0.11478400230407715,
+                "A2": 0.11872000247240067
+              },
+              "speedup": 1.0342904942266828,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.12697599828243256,
+                "B1": 0.11059200018644333,
+                "B2": 0.11059200018644333,
+                "A2": 0.12697599828243256
+              },
+              "speedup": 1.1481481306818575,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_2048_5120_8192_32_32.pt",
+      "key": "2048_5120_8192_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6840000152587891,
+                "B1": 0.7824959754943848,
+                "B2": 0.7844799757003784,
+                "A2": 0.6855999827384949
+              },
+              "speedup": 0.8740402154564101,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7229440212249756,
+                "B1": 0.8294399976730347,
+                "B2": 0.8376320004463196,
+                "A2": 0.7434239983558655
+              },
+              "speedup": 0.8796068923448238,
+              "both_candidate_repeats_faster": false
+            }
+          },
+          "actual_native_trace": {
+            "file": "case10_native.trace.json",
+            "sha256": "837755298c6bc08590c79f8d535f49b98c42164db681fa0488bb08b319d8760c",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6940479874610901,
+                "B1": 1.1847679615020752,
+                "B2": 1.184224009513855,
+                "A2": 0.6903359889984131
+              },
+              "speedup": 0.584376812330781,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7393280267715454,
+                "B1": 1.2206079959869385,
+                "B2": 1.2267520427703857,
+                "A2": 0.7475200295448303
+              },
+              "speedup": 0.6075313941431112,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.6984959840774536,
+                "B1": 0.6535360217094421,
+                "B2": 0.6543999910354614,
+                "A2": 0.6972799897193909
+              },
+              "speedup": 1.0671592189495533,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.737280011177063,
+                "B1": 0.6922240257263184,
+                "B2": 0.6983680129051208,
+                "A2": 0.7536640167236328
+              },
+              "speedup": 1.0721649387321524,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.699072003364563,
+                "B1": 0.6606079936027527,
+                "B2": 0.6596800088882446,
+                "A2": 0.697376012802124
+              },
+              "speedup": 1.0576843942624625,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7311360239982605,
+                "B1": 0.6922240257263184,
+                "B2": 0.694271981716156,
+                "A2": 0.7516160011291504
+              },
+              "speedup": 1.06942394148144,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.7067840099334717,
+                "B1": 0.7967039942741394,
+                "B2": 0.7927039861679077,
+                "A2": 0.6980479955673218
+              },
+              "speedup": 0.8838712418633262,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.7352319955825806,
+                "B1": 0.8417279720306396,
+                "B2": 0.851967990398407,
+                "A2": 0.7536640167236328
+              },
+              "speedup": 0.8790810424858571,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_8192_1152_5120_32_32.pt",
+      "key": "8192_1152_5120_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.4505600035190582,
+                "B1": 0.45900800824165344,
+                "B2": 0.4620800018310547,
+                "A2": 0.45177599787712097
+              },
+              "speedup": 0.9796414582846988,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.4689919948577881,
+                "B2": 0.4689919948577881,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0480349195132925,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case11_native.trace.json",
+            "sha256": "243a4d27ba18df895616d5867fe84ac796d600a048e1a26a66364ab289c88d63",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.451231986284256,
+                "B1": 0.6594240069389343,
+                "B2": 0.6595199704170227,
+                "A2": 0.45023998618125916
+              },
+              "speedup": 0.6834801082853161,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.6656000018119812,
+                "B2": 0.6656000018119812,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 0.7384615177960968,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.45078399777412415,
+                "B1": 0.4482879936695099,
+                "B2": 0.4485760033130646,
+                "A2": 0.4514560103416443
+              },
+              "speedup": 1.005994232293058,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.4792320132255554,
+                "B2": 0.477183997631073,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0278372214679323,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.4506880044937134,
+                "B1": 0.4476799964904785,
+                "B2": 0.4485439956188202,
+                "A2": 0.45075199007987976
+              },
+              "speedup": 1.0058199763789166,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4935680031776428,
+                "B1": 0.48127999901771545,
+                "B2": 0.48127999901771545,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.023404247809333,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.45129600167274475,
+                "B1": 0.46492800116539,
+                "B2": 0.46399998664855957,
+                "A2": 0.45075199007987976
+              },
+              "speedup": 0.9710634231997015,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.4915199875831604,
+                "B1": 0.4710400104522705,
+                "B2": 0.4710400104522705,
+                "A2": 0.4915199875831604
+              },
+              "speedup": 1.0434782113545429,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "rank4_8192_5120_576_32_32.pt",
+      "key": "8192_5120_576_32_32",
+      "rank": 4,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21775999665260315,
+                "B1": 0.22297599911689758,
+                "B2": 0.2231999933719635,
+                "A2": 0.21715199947357178
+              },
+              "speedup": 0.9747543647522287,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.21299199759960175,
+                "B2": 0.21299199759960175,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.0192307759578012,
+              "both_candidate_repeats_faster": true
+            }
+          },
+          "actual_native_trace": {
+            "file": "case12_native.trace.json",
+            "sha256": "cacf82988531ca8367fba5b823b0c62ebc6e4f9e70a7e72723df8bc1f26c950a",
+            "kernels": [
+              "Kernel"
+            ],
+            "kernel_events": 1
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21775999665260315,
+                "B1": 0.32899200916290283,
+                "B2": 0.3296000063419342,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 0.660269158145683,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.21913599967956543,
+                "B1": 0.32153600454330444,
+                "B2": 0.32153600454330444,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 0.6783439373848708,
+              "both_candidate_repeats_faster": false
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21775999665260315,
+                "B1": 0.19654400646686554,
+                "B2": 0.19657599925994873,
+                "A2": 0.21699200570583344
+              },
+              "speedup": 1.105901495790456,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.1884160041809082,
+                "B2": 0.1884160041809082,
+                "A2": 0.2170879989862442
+              },
+              "speedup": 1.1521738820965892,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.21795199811458588,
+                "B1": 0.1990399956703186,
+                "B2": 0.2003519982099533,
+                "A2": 0.21724799275398254
+              },
+              "speedup": 1.0896562713749112,
+              "both_candidate_repeats_faster": true
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.19251200556755066,
+                "B2": 0.19251200556755066,
+                "A2": 0.21910400688648224
+              },
+              "speedup": 1.1328955941910615,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "status": "complete",
+          "quality_passed": true,
+          "quality_byte_exact": true,
+          "cosine": 1.0,
+          "post_timing_byte_exact": true,
+          "timings": {
+            "warm": {
+              "medians_ms": {
+                "A1": 0.2170879989862442,
+                "B1": 0.22332799434661865,
+                "B2": 0.2231999933719635,
+                "A2": 0.21692800521850586
+              },
+              "speedup": 0.9719793969068797,
+              "both_candidate_repeats_faster": false
+            },
+            "evict256": {
+              "medians_ms": {
+                "A1": 0.21910400688648224,
+                "B1": 0.21299199759960175,
+                "B2": 0.21299199759960175,
+                "A2": 0.21913599967956543
+              },
+              "speedup": 1.028771060661828,
+              "both_candidate_repeats_faster": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "key": "2048_1792_5120_32_32",
+      "captures": 2,
+      "selected": {
+        "configuration": {
+          "BM": 64,
+          "BNT": 128,
+          "BKT": 32,
+          "num_warps": 4,
+          "num_stages": 4
+        },
+        "quality_passed": true,
+        "geometric_speedup": 1.2652673039970845,
+        "min_cosine": 1.0,
+        "selected_for_model_trial": true
+      },
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.2428973688948017,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.9233958394936969,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.1000865891206117,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0869059500533738,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.2652673039970845,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        }
+      ]
+    },
+    {
+      "key": "2048_25600_6144_32_32",
+      "captures": 1,
+      "selected": null,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.21628791015320975,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.196866782817136,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.36778079481497467,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.3701208503227001,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.20734830932035367,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        }
+      ]
+    },
+    {
+      "key": "2048_32768_1280_32_32",
+      "captures": 2,
+      "selected": {
+        "configuration": {
+          "BM": 128,
+          "BNT": 128,
+          "BKT": 32,
+          "num_warps": 4,
+          "num_stages": 3
+        },
+        "quality_passed": true,
+        "geometric_speedup": 1.1846229664877705,
+        "min_cosine": 1.0,
+        "selected_for_model_trial": true
+      },
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.9439053198673685,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.7124905608576441,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.1205295625115534,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.1846229664877705,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.9436133082084871,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        }
+      ]
+    },
+    {
+      "key": "2048_4096_1280_32_32",
+      "captures": 2,
+      "selected": {
+        "configuration": {
+          "BM": 128,
+          "BNT": 128,
+          "BKT": 32,
+          "num_warps": 8,
+          "num_stages": 3
+        },
+        "quality_passed": true,
+        "geometric_speedup": 1.2362504908566176,
+        "min_cosine": 1.0,
+        "selected_for_model_trial": true
+      },
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0983217596857084,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.7233462210712047,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.2362504908566176,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.2110084724134107,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0923809354774099,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        }
+      ]
+    },
+    {
+      "key": "2048_5120_8192_32_32",
+      "captures": 2,
+      "selected": {
+        "configuration": {
+          "BM": 128,
+          "BNT": 128,
+          "BKT": 32,
+          "num_warps": 8,
+          "num_stages": 3
+        },
+        "quality_passed": true,
+        "geometric_speedup": 1.0694571270822004,
+        "min_cosine": 1.0,
+        "selected_for_model_trial": true
+      },
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.8776715344204046,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.5944329160578155,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0694571270822004,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.065071745080247,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.877166824633216,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        }
+      ]
+    },
+    {
+      "key": "8192_1152_5120_32_32",
+      "captures": 2,
+      "selected": null,
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0130099364742424,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.7108575621358828,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0182498575720975,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0147936590667481,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.0082985745738682,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        }
+      ]
+    },
+    {
+      "key": "8192_5120_576_32_32",
+      "captures": 2,
+      "selected": {
+        "configuration": {
+          "BM": 128,
+          "BNT": 128,
+          "BKT": 32,
+          "num_warps": 8,
+          "num_stages": 3
+        },
+        "quality_passed": true,
+        "geometric_speedup": 1.1285950326206422,
+        "min_cosine": 1.0,
+        "selected_for_model_trial": true
+      },
+      "variants": [
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.9950002697644533,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 64,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.669711355563721,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 8,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.1285950326206422,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 128,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 3
+          },
+          "quality_passed": true,
+          "geometric_speedup": 1.1099626721323703,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": true
+        },
+        {
+          "configuration": {
+            "BM": 64,
+            "BNT": 128,
+            "BKT": 32,
+            "num_warps": 4,
+            "num_stages": 4
+          },
+          "quality_passed": true,
+          "geometric_speedup": 0.9978300615725098,
+          "min_cosine": 1.0,
+          "selected_for_model_trial": false
+        }
+      ]
+    }
+  ],
+  "minimum_operator_cosine": 1.0,
+  "require_byte_exact_for_first_model_selection": true,
+  "all_variant_outputs_byte_exact": true,
+  "actual_first_binary_matches_offline_ptx": false,
+  "actual_first_ptx_code_before_debug_trailer_matches_offline": true,
+  "first_variant_scope": "Raw CPU/GPU PTX may differ in debugsourcepath; frozenprobe compares entire PTXcodeprefix before debugtrailer, independentlyrechecked here. Allfiveconfigs timed; no missingtiming fabrication.",
+  "selected_families": 5,
+  "full_model_qualified": false,
+  "model_performance_measured": false,
+  "goal_met": false,
+  "adopted": false,
+  "stop": {
+    "at_utc": "2026-10-23T00:18:08.212515+00:00",
+    "driver_rc": 0,
+    "gpu_compute_processes": ""
+  },
+  "fetch": {
+    "remote_archive": "/raid/dsv41_upstream_20261021/official_0522_dense_mxfp8_k32_order_v61_evidence.tar.gz",
+    "archive_bytes": 2606468,
+    "archive_sha256": "13405ece264920e463a10fa0c59c1927873168def3ab2712522aa5e7f337d374",
+    "stop": {
+      "at_utc": "2026-10-23T00:18:08.212515+00:00",
+      "driver_rc": 0,
+      "gpu_compute_processes": ""
+    },
+    "at_utc": "2026-10-23T00:19:09.085426+00:00"
+  },
+  "scope": "13actualpastfullbatchcaptures, exactscalecontract, originalK32nativecurrenttunedreferenceconfig, actualsameimage/compiler/PTXAS, nativePTX/cubin/trace and numeric/21samplewarm+evictABBA reports audited. Raw operator outputs not rearchived/recomputed; source-pinned runtime reports checked. No model logit/task quality or serving throughput claim."
+}

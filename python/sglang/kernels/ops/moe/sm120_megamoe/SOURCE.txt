@@ -1,0 +1,10 @@
+Kernel directory of the MegaMoE EP32 package, second version (V2):
+- the kernel of the first version of the package, unchanged: https://github.com/YijiaZhao/megamoe_basedondeepgemm, directory
+  sm120_6000d/sglang/kernel, branch perf/sm120-skip-empty-subtile at d59c7c3 plus pull request #11 (groups of 17 to 32 ranks on a
+  "_w32" build). The server's default format 'w4a8_rm' is built from it.
+- W4A4: deep_gemm/include/deep_gemm/impls/sm120_fp4_mega_moe_main.cu is the same repository's top-level kernel
+  (deep_gemm/include/deep_gemm/impls/sm120_fp4_mega_moe.cu at main 6c79bcf, sm120_6000d/W4A4.md), with the rank limit turned
+  into the build parameter SM120_FP4_MAX_WORLD. deep_gemm/mega/sm120_fp4.py builds it for the format 'mxfp4_m'; the weight
+  transform accepts w13_up_first for the packed formats.
+- Engram rows point to point: deep_gemm/include/deep_gemm/impls/sm120_row_xch.cu, deep_gemm/mega/sm120_row_xch.py,
+  tests/test_row_xch_sm120.py (new in this version).

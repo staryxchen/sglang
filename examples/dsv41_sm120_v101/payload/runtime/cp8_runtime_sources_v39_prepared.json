@@ -1,0 +1,113 @@
+{
+  "status": "source_prepared_not_gpu_qualified",
+  "changes": {
+    "cached_tensorcore_head32_0522_cp8_v39.py": {
+      "parent": "cached_tensorcore_head32_0522_v33.py",
+      "parent_sha256": "a801e7e37f7700b8e53df1a4b0e727d52a094414542489a5840900fd68ac5f12",
+      "sha256": "0253cb4a20f9552e768f9cde170985dc1493b3b9e6e6f49967ec2c3d1a7d1a0e",
+      "replacements": [
+        [
+          "assert pp.world_size==2 and tp.world_size==4",
+          "assert pp.world_size==1 and tp.world_size==8 and parallel.attn_cp_size==8"
+        ]
+      ]
+    },
+    "reduce_mhc_dynamic_gather_cp8_v39.py": {
+      "parent": "reduce_mhc_dynamic_gather_v28.py",
+      "parent_sha256": "bfbb9a455a649889dbd21333a772ba9d7ce74553acac6be86c5f352117a4f5cd",
+      "sha256": "5cbf4239e87d38092105502d20fcce2320ca01a56e2c1de0ac9fa6e63bb34173",
+      "replacements": [
+        [
+          "assert parallel.attn_cp_size==4 and parallel.pp_group.world_size==2",
+          "assert parallel.attn_cp_size==8 and parallel.pp_group.world_size==1 and parallel.tp_group.world_size==8 and parallel.moe_ep_size==8"
+        ],
+        [
+          "8eeff43546e67c06416e5afb0dc0f97c7cea80ebba7865d1cd261d298108db49",
+          "b902e77b71b3cad711d8f851803fe7211bfc2efe19a686643f4eb49316e476d7"
+        ],
+        [
+          "x.shape[0]%4==0",
+          "x.shape[0]%8==0"
+        ]
+      ]
+    },
+    "moe_linear_gather_0522_cp8_v39.py": {
+      "parent": "moe_linear_gather_0522_v28b.py",
+      "parent_sha256": "0a8edd34403a39a69ffa8023dcac599f88fd2dec2decdc4684506f7a22d14a12",
+      "sha256": "796c73919e819a06cdeaa1b3b34f8af85cd99a9c371a8a34766567ec444cbd62",
+      "replacements": [
+        [
+          "8eeff43546e67c06416e5afb0dc0f97c7cea80ebba7865d1cd261d298108db49",
+          "b902e77b71b3cad711d8f851803fe7211bfc2efe19a686643f4eb49316e476d7"
+        ],
+        [
+          "assert parallel.attn_cp_size==4",
+          "assert parallel.attn_cp_size==8"
+        ],
+        [
+          "assert group.world_size==4",
+          "assert group.world_size==8"
+        ],
+        [
+          "assert output.topk_ids.shape==output.topk_weights.shape==(rows*4,6)",
+          "assert output.topk_ids.shape==output.topk_weights.shape==(rows*8,6)"
+        ],
+        [
+          "torch.empty(4*packet.numel()",
+          "torch.empty(8*packet.numel()"
+        ],
+        [
+          "received.reshape(4,packet.numel())",
+          "received.reshape(8,packet.numel())"
+        ],
+        [
+          "reshape(rows*4,6)",
+          "reshape(rows*8,6)"
+        ],
+        [
+          "linear_wire.unpack(core,rows)",
+          "linear_wire.unpack(core,rows,ranks=8)"
+        ],
+        [
+          "unpack_scale(sfr,rows*4)",
+          "unpack_scale(sfr,rows*8)"
+        ],
+        [
+          "global_rows=rows*4",
+          "global_rows=rows*8"
+        ],
+        [
+          "torch.zeros((4*n,5120)",
+          "torch.zeros((8*n,5120)"
+        ],
+        [
+          "str(hidden.shape[0]*4)",
+          "str(hidden.shape[0]*8)"
+        ],
+        [
+          "global_rows=hidden.shape[0]*4",
+          "global_rows=hidden.shape[0]*8"
+        ]
+      ]
+    },
+    "attention_epilogue_runtime_0522_cp8_v39.py": {
+      "parent": "attention_epilogue_runtime_0522_allrows_v38.py",
+      "parent_sha256": "21ea92c742bc1ce03becef93b64f837d70456852089a37582a1dded9f84242bb",
+      "sha256": "7884b118b63527c85aad807f0fd8f377b54d200e195289d7097e249b58da7771",
+      "replacements": [
+        [
+          "assert parallel.attn_cp_size == 4 and parallel.pp_group.world_size == 2",
+          "assert parallel.attn_cp_size == 8 and parallel.pp_group.world_size == 1 and parallel.tp_group.world_size == 8"
+        ]
+      ]
+    }
+  },
+  "model_overlay_sha256": "b902e77b71b3cad711d8f851803fe7211bfc2efe19a686643f4eb49316e476d7",
+  "unchanged_kernel_files": {
+    "moe_linear_wire.py": "09f8f3ad5314c6df73984dccd626c6b595f14a97a69ba84484ec7d01cc77984b",
+    "historical_tensorcore_matched.py": "67e1b58020d2bcc86fb9f3cb9d1f9977d7ae4fc749220982b66109990ee6fbbb",
+    "attention_epilogue_exact_v48.py": "29d2f27658e69f020f2f7bc4c9849da1bb5bfee5aafb7eb051593ad5503f86ab",
+    "dense_schedule_0522_c32_v34.py": "3fc68a472f7beed26d4e73a10ebdc17715cbf18fac3fb0244422ec8f119f983b"
+  },
+  "scope": "Native PP1/TP8/CP8/EP8 only. Rank-count changes never alter the 128x4 scale layout. MoE transport retains native quantization/routes/expert/sum arithmetic and same-input assertions. No EP4 emulation, weight removal, history truncation or serving claim. Actual CPU layout proof and all-rank integrated operand/output/logit/task/performance gates remain required."
+}

@@ -1,0 +1,71 @@
+{
+  "status": "prepared_not_launched",
+  "at_utc": "2026-10-22T19:53:52.326163+00:00",
+  "runtime_sha256": "21ea92c742bc1ce03becef93b64f837d70456852089a37582a1dded9f84242bb",
+  "kernel_sha256": "29d2f27658e69f020f2f7bc4c9849da1bb5bfee5aafb7eb051593ad5503f86ab",
+  "row_counts_checked": 8065,
+  "row_range": [
+    128,
+    8192
+  ],
+  "bounds": "For every integerq in128..8192, outputN=q*64*512 divisible byBLOCK1024; final flat output index maps to LSE rowq*64-1 exactly. Kernels use masked flat loads/stores and no reduction or row-alignment dependency.",
+  "change": "Remove q%128 storage-only guard; preserve dtype/layout/device/head/dimension/EXTEND/candidate guards, native weights/LSE, RN kernel expressions and every same-input byte comparison. Decode and q<128 remain native.",
+  "scope": "CPU integer indexing/source check only. Need fresh all-rank integrated output/LSE byte checks and full-model24vectors/40answers/sixlengthsuite before any quality/performance claim.",
+  "goal_met": false,
+  "native_weight_lse_expression_checks": [
+    {
+      "native_function": "_merge_partial_attn",
+      "candidate_function": "merge",
+      "variable": "max_lse",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_merge_partial_attn",
+      "candidate_function": "merge",
+      "variable": "w1",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_merge_partial_attn",
+      "candidate_function": "merge",
+      "variable": "w2",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_merge_partial_attn",
+      "candidate_function": "merge",
+      "variable": "total",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_merge_partial_attn",
+      "candidate_function": "merge",
+      "variable": "merged_lse",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_apply_attn_sink",
+      "candidate_function": "sink",
+      "variable": "sink_lse",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_apply_attn_sink",
+      "candidate_function": "sink",
+      "variable": "combined_lse",
+      "identical_expression_ast": true
+    },
+    {
+      "native_function": "_apply_attn_sink",
+      "candidate_function": "sink",
+      "variable": "w",
+      "identical_expression_ast": true
+    }
+  ],
+  "source_sha256": {
+    "flash_mla_sm120_triton.py": "37e6dd6dcab87a812b20a2ea2d35ae01a32cdb2e8dd67fa0ebbf799873c1e4a7",
+    "attention_epilogue_exact_v48.py": "29d2f27658e69f020f2f7bc4c9849da1bb5bfee5aafb7eb051593ad5503f86ab",
+    "attention_epilogue_v49_choices.json": "37f93b2a77413fe771605558592dd3442c2bceacdfa797ef499ad64763637dbd",
+    "attention_epilogue_runtime_0522_allrows_v38.py": "21ea92c742bc1ce03becef93b64f837d70456852089a37582a1dded9f84242bb"
+  }
+}

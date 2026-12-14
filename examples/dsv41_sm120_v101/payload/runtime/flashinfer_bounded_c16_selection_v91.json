@@ -1,0 +1,149 @@
+{
+  "status": "selected_constructed_operator_geometries_not_model_qualified",
+  "operator_run": "official_0522_flashinfer_bf16split_cp8_queries_v74",
+  "operator_audit_sha256": "392d1c7b3f4f6955094b2a1dee602b15e010c8051b52bf299753b0666b7aeaa7",
+  "operator_policy_sha256": "59985858858fbdaa967d24bb58643f4a818082fab67bd6383797c764c3cf6042",
+  "threshold": 0.97,
+  "baseline": "H32/TN32/8warps/stages1",
+  "baseline_selection_sha256": "11b6ea8612d85cbefee19fd1b2d68793ed4368a976dd4e2710680c5191183009",
+  "native_manifest_file": "flashinfer071_native_v44_cpu_manifest.json",
+  "native_manifest_sha256": "4ccb8ea2a172edcbc92ac8ee6a2d0557554e92e718150404f0b741d939a7bed3",
+  "selected_families": [
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 512,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.2876323226005677,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 640,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.2907602390415711,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 736,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.3073974094685694,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 832,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.3239716440985903,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 928,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.3438260866718563,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 1024,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.3576261164590708,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 512,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.2148593335503453,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 640,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.25177707745109,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 736,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.279032089820373,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 832,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.301715852710502,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 928,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.324060214492533,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 1024,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.3448215751412247,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 2048,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.4411022324499259,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 2048,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.4364394354806027,
+      "selected_for_model_trial": true
+    }
+  ],
+  "all_operator_checks_minimum_cosine": 0.9999654425696147,
+  "required_model_parent": "official_0522_relaxed_dense_quantwire_h32_epilogue_allrows_v38",
+  "required_batch_tokens": 8192,
+  "scope": "Union of existing operator-audited query512..1024 and2048/Top512/page128-or256 nativeBF16QK/FP8PV. Supports C16 CP8; does not assert whole-model accuracy. User performance-first scope.",
+  "native_cpp_manifest_file": "flashinfer071_native_cpp_v47_manifest.json",
+  "native_cpp_manifest_sha256": "8c522493e95b6f3fadb775a956c225f81b22a2041d17652c97e03341563c869d",
+  "additional_operator_audits": {
+    "official_0522_flashinfer_bf16split_cp8_queries_v74": "392d1c7b3f4f6955094b2a1dee602b15e010c8051b52bf299753b0666b7aeaa7",
+    "official_0522_flashinfer071_bf16split_v49": "480ff27a9cf8e890dbce593aa3ee75cefaf2e54273ff2f06709745f45f130227"
+  }
+}

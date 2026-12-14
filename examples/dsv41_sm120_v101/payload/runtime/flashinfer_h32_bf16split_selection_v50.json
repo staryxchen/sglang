@@ -1,0 +1,37 @@
+{
+  "status": "selected_operator_geometries_not_model_qualified",
+  "operator_run": "official_0522_flashinfer071_bf16split_v49",
+  "operator_audit_sha256": "480ff27a9cf8e890dbce593aa3ee75cefaf2e54273ff2f06709745f45f130227",
+  "operator_policy_sha256": "59985858858fbdaa967d24bb58643f4a818082fab67bd6383797c764c3cf6042",
+  "threshold": 0.97,
+  "baseline": "H32/TN32/8warps/stages1",
+  "baseline_selection_sha256": "11b6ea8612d85cbefee19fd1b2d68793ed4368a976dd4e2710680c5191183009",
+  "native_manifest_file": "flashinfer071_native_v44_cpu_manifest.json",
+  "native_manifest_sha256": "4ccb8ea2a172edcbc92ac8ee6a2d0557554e92e718150404f0b741d939a7bed3",
+  "selected_families": [
+    {
+      "page": 128,
+      "topk": 512,
+      "queries": 2048,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.4411022324499259,
+      "selected_for_model_trial": true
+    },
+    {
+      "page": 256,
+      "topk": 512,
+      "queries": 2048,
+      "captures": 2,
+      "quality_passed": true,
+      "geometric_speedup": 1.4364394354806027,
+      "selected_for_model_trial": true
+    }
+  ],
+  "all_operator_checks_minimum_cosine": 0.9999654425696147,
+  "required_model_parent": "official_0522_relaxed_dense_quantwire_h32_epilogue_allrows_v38",
+  "required_batch_tokens": 8192,
+  "scope": "NativeDSV4dualBF16QK/FP8PV for same2048/512/page128-or256 hot geometry. Lossless256+256index partition, noKVreinterpretation/fullhistory unchanged. Source-pinned107CPPfiles, everycall conversion/copies/lengthclamps included in selected operator times. Top128 H32unchanged.100Kdiagnostic then fresh fullsuite required.",
+  "native_cpp_manifest_file": "flashinfer071_native_cpp_v47_manifest.json",
+  "native_cpp_manifest_sha256": "8c522493e95b6f3fadb775a956c225f81b22a2041d17652c97e03341563c869d"
+}

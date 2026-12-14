@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profile_version": "dsv41-sm120-runtime-v1",
+  "torch_version": "2.14.1+cu130",
+  "flashinfer_version": "0.7.1",
+  "sm_count": 110,
+  "library_sources": {
+    "flashinfer.gemm.gemm_mm_mxfp8_cute_dsl": "e4b6040022fc785d734c056b8db464bcdc7b0f633e81506ff9dd4f518040e9af",
+    "flashinfer.gemm.kernels.dense_blockscaled_gemm_sm120_b12x": "6739702e27afad21767b71024678b35c6892e3f9c74aaff375fb3f6734399f86",
+    "flashinfer.gemm.gemm_base": "d8ea9f8f256be44189fec116ddf7d4ac24bce07897685a85f3fef4ac9909627a",
+    "flashinfer.autotuner": "79d067053b016e29a10d196edc186b027084685bc6d952e2466b878cb03ce5f6",
+    "flashinfer.cute_dsl.utils": "971faf2b712c8d973cf7b81fdb97b12d04d0fb9ff350c314981c1049b3816a25"
+  }
+}

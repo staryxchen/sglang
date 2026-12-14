@@ -1,0 +1,12 @@
+{
+  "status": "prepared_not_tested",
+  "model_sha256": "94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968",
+  "parent_model_sha256": "b902e77b71b3cad711d8f851803fe7211bfc2efe19a686643f4eb49316e476d7",
+  "semantics": "Upstream decoder replay, eager PP1/TP8/CP8/EP8; original128-token tail; native MXFP8 MoE and all6 routes. One CP token-ID layout repair; no layer20 trim or graph combination.",
+  "modified_functions": [
+    "DeepseekV4Model._forward_layers_hc_pre_from_prev"
+  ],
+  "added_functions": [
+    "_gather_late_cp_ids_v88"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "tag": "dsv41-flash-sm120:v101-20261026",
+  "image_id": "sha256:4a4bf04372c844f8e91239e3efc52753925b4d4ccfed1fa933d539e84bdd977d",
+  "base_image_id": "sha256:0cab726f0c95b989afd929df0542dd4e741d3e5af94afa62f9e67fcdce6b6458",
+  "created_at_utc": "2026-10-26T06:46:12.877141+00:00",
+  "runtime_files": 106,
+  "overlay_files": 35,
+  "model_weights_included": false,
+  "effective_runtime_from_frozen_v101": true,
+  "total_image_bytes": 38855303581
+}

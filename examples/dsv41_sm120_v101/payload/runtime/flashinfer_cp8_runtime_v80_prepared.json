@@ -1,0 +1,15 @@
+{
+  "status": "prepared_not_model_qualified",
+  "parent_hook": "cached_flashinfer_h32_0522_v45.py",
+  "parent_hook_sha256": "b2191d9dbe7004b0be251e3d5bf85faffd1466d861fe2fae40707987165b0244",
+  "hook_sha256": "c9082b8dc3d42157bc3025389c93d600c0e5f02bd94e3a7b1277b384cc64c4a7",
+  "helper_sha256": "f9de175e3f6a40cab01a10fb63f6581122507586ae472e34254afa48d7f90f4c",
+  "runtime_function_asts_identical": true,
+  "operator_probe": "probe_flashinfer_bf16split_cp8_queries_v74.py",
+  "operator_probe_sha256": "ffe490ac82838dce9b2fd1b2b31c80ecec24d699ef42cd3f00c57bfbbabab000",
+  "partition_call_fragment": "        original = v['indices_ptr']\n        first, second = original[:, :256].contiguous(), original[:, 256:].contiguous()\n        lengths = v['topk_len_ptr'] if v['has_topk_len'] else None\n        first_len = lengths.clamp(min=0, max=256) if lengths is not None else None\n        second_len = (lengths-256).clamp(min=0, max=256) if lengths is not None else None\n        _sparse_mla_sm120_paged_attention(v['Q_ptr'], split, first, out, lse,\n            v['sm_scale'], topk_length=first_len, attn_sink=None,\n            extra_kv_cache=split, extra_indices=second, extra_topk_length=second_len,\n            mid_out=None, mid_lse=None, lse_scale=math.log(2), prefill_impl='mg')",
+  "threshold": 0.97,
+  "cold_cache_and_history_unchanged": true,
+  "scope": "OnlyPP1TP8CP8EP8topology assertion/helperimport and exactoperator-approved6queryselector differfromV50. Allcold/provenance/storage/nativecall functionASTs unchanged. ExistingCP8wire6CPUcases reused unchanged. FreshCPUimports/selectors andfullallrankmodelgates pending.",
+  "parent_sha256": "a801e7e37f7700b8e53df1a4b0e727d52a094414542489a5840900fd68ac5f12"
+}

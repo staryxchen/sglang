@@ -1,0 +1,3423 @@
+{
+  "source_sha256": "5acaab0445462335a9ef3673f15d5221aae7e6065d56b7ecdd38f882f92ca904",
+  "choices": [
+    {
+      "key": "1024_1792_5120_32_32",
+      "shape": [
+        1024,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1024_25600_6144_32_32",
+      "shape": [
+        1024,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1024_32768_1280_32_32",
+      "shape": [
+        1024,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1024_4096_1280_32_32",
+      "shape": [
+        1024,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1024_5120_8192_32_32",
+      "shape": [
+        1024,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 64,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1536_1792_5120_32_32",
+      "shape": [
+        1536,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1536_25600_6144_32_32",
+      "shape": [
+        1536,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1536_32768_1280_32_32",
+      "shape": [
+        1536,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1536_4096_1280_32_32",
+      "shape": [
+        1536,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1536_5120_8192_32_32",
+      "shape": [
+        1536,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 64,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_1152_5120_32_32",
+      "shape": [
+        2048,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_1792_5120_32_32",
+      "shape": [
+        2048,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 64,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_25600_6144_32_32",
+      "shape": [
+        2048,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_32768_1280_32_32",
+      "shape": [
+        2048,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_4096_1280_32_32",
+      "shape": [
+        2048,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_5120_576_32_32",
+      "shape": [
+        2048,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ]
+      }
+    },
+    {
+      "key": "2048_5120_8192_32_32",
+      "shape": [
+        2048,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ]
+      }
+    },
+    {
+      "key": "4096_1152_5120_32_32",
+      "shape": [
+        4096,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 64,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "4096_5120_576_32_32",
+      "shape": [
+        4096,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ]
+      }
+    },
+    {
+      "key": "512_1792_5120_32_32",
+      "shape": [
+        512,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 64,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "512_25600_6144_32_32",
+      "shape": [
+        512,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ]
+      }
+    },
+    {
+      "key": "512_32768_1280_32_32",
+      "shape": [
+        512,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "512_4096_1280_32_32",
+      "shape": [
+        512,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ]
+      }
+    },
+    {
+      "key": "512_5120_8192_32_32",
+      "shape": [
+        512,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 8,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ]
+      }
+    },
+    {
+      "key": "6144_1152_5120_32_32",
+      "shape": [
+        6144,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "6144_5120_576_32_32",
+      "shape": [
+        6144,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ]
+      }
+    },
+    {
+      "key": "8192_1152_5120_32_32",
+      "shape": [
+        8192,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ]
+      }
+    },
+    {
+      "key": "8192_5120_576_32_32",
+      "shape": [
+        8192,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_K": 32,
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "GROUP_SIZE_M": 32,
+        "needs_masking": false,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "C": "torch.bfloat16",
+        "As": "torch.float32",
+        "Bs": "torch.float32"
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ]
+      }
+    },
+    {
+      "key": "1280_1792_5120_32_32",
+      "shape": [
+        1280,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1280_25600_6144_32_32",
+      "shape": [
+        1280,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1280_32768_1280_32_32",
+      "shape": [
+        1280,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1280_4096_1280_32_32",
+      "shape": [
+        1280,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1280_5120_8192_32_32",
+      "shape": [
+        1280,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1472_1792_5120_32_32",
+      "shape": [
+        1472,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1472_25600_6144_32_32",
+      "shape": [
+        1472,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1472_32768_1280_32_32",
+      "shape": [
+        1472,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1472_4096_1280_32_32",
+      "shape": [
+        1472,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1472_5120_8192_32_32",
+      "shape": [
+        1472,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1664_1792_5120_32_32",
+      "shape": [
+        1664,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1664_25600_6144_32_32",
+      "shape": [
+        1664,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1664_32768_1280_32_32",
+      "shape": [
+        1664,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1664_4096_1280_32_32",
+      "shape": [
+        1664,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1664_5120_8192_32_32",
+      "shape": [
+        1664,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1856_1792_5120_32_32",
+      "shape": [
+        1856,
+        1792,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1792,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1856_25600_6144_32_32",
+      "shape": [
+        1856,
+        25600,
+        6144
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          6144,
+          1
+        ],
+        "B": [
+          6144,
+          1
+        ],
+        "As": [
+          192,
+          1
+        ],
+        "Bs": [
+          192,
+          1
+        ],
+        "C": [
+          25600,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1856_32768_1280_32_32",
+      "shape": [
+        1856,
+        32768,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          32768,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1856_4096_1280_32_32",
+      "shape": [
+        1856,
+        4096,
+        1280
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          1280,
+          1
+        ],
+        "B": [
+          1280,
+          1
+        ],
+        "As": [
+          40,
+          1
+        ],
+        "Bs": [
+          40,
+          1
+        ],
+        "C": [
+          4096,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "1856_5120_8192_32_32",
+      "shape": [
+        1856,
+        5120,
+        8192
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          8192,
+          1
+        ],
+        "B": [
+          8192,
+          1
+        ],
+        "As": [
+          256,
+          1
+        ],
+        "Bs": [
+          256,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "5120_1152_5120_32_32",
+      "shape": [
+        5120,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "5120_5120_576_32_32",
+      "shape": [
+        5120,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "5888_1152_5120_32_32",
+      "shape": [
+        5888,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "5888_5120_576_32_32",
+      "shape": [
+        5888,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "6656_1152_5120_32_32",
+      "shape": [
+        6656,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "6656_5120_576_32_32",
+      "shape": [
+        6656,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "7424_1152_5120_32_32",
+      "shape": [
+        7424,
+        1152,
+        5120
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          5120,
+          1
+        ],
+        "B": [
+          5120,
+          1
+        ],
+        "As": [
+          160,
+          1
+        ],
+        "Bs": [
+          160,
+          1
+        ],
+        "C": [
+          1152,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    },
+    {
+      "key": "7424_5120_576_32_32",
+      "shape": [
+        7424,
+        5120,
+        576
+      ],
+      "block_size": [
+        32,
+        32
+      ],
+      "reference_config": {
+        "BLOCK_SIZE_M": 64,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "config": {
+        "BLOCK_SIZE_M": 128,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "num_stages": 3,
+        "needs_masking": false
+      },
+      "strides": {
+        "A": [
+          576,
+          1
+        ],
+        "B": [
+          576,
+          1
+        ],
+        "As": [
+          18,
+          1
+        ],
+        "Bs": [
+          18,
+          1
+        ],
+        "C": [
+          5120,
+          1
+        ]
+      },
+      "dtypes": {
+        "A": "torch.float8_e4m3fn",
+        "B": "torch.float8_e4m3fn",
+        "As": "torch.float32",
+        "Bs": "torch.float32",
+        "C": "torch.bfloat16"
+      }
+    }
+  ],
+  "expected_keys_by_pp_rank": {
+    "0": [
+      "2048_1792_5120_32_32",
+      "2048_32768_1280_32_32",
+      "2048_5120_8192_32_32",
+      "8192_1152_5120_32_32",
+      "8192_5120_576_32_32",
+      "2048_25600_6144_32_32",
+      "2048_4096_1280_32_32",
+      "512_1792_5120_32_32",
+      "512_32768_1280_32_32",
+      "512_5120_8192_32_32",
+      "2048_1152_5120_32_32",
+      "2048_5120_576_32_32",
+      "512_25600_6144_32_32",
+      "512_4096_1280_32_32",
+      "1536_1792_5120_32_32",
+      "1536_32768_1280_32_32",
+      "1536_5120_8192_32_32",
+      "6144_1152_5120_32_32",
+      "6144_5120_576_32_32",
+      "1536_25600_6144_32_32",
+      "1536_4096_1280_32_32",
+      "1024_1792_5120_32_32",
+      "1024_32768_1280_32_32",
+      "1024_5120_8192_32_32",
+      "4096_1152_5120_32_32",
+      "4096_5120_576_32_32",
+      "1024_25600_6144_32_32",
+      "1024_4096_1280_32_32",
+      "1280_1792_5120_32_32",
+      "1280_25600_6144_32_32",
+      "1280_32768_1280_32_32",
+      "1280_4096_1280_32_32",
+      "1280_5120_8192_32_32",
+      "1472_1792_5120_32_32",
+      "1472_25600_6144_32_32",
+      "1472_32768_1280_32_32",
+      "1472_4096_1280_32_32",
+      "1472_5120_8192_32_32",
+      "1664_1792_5120_32_32",
+      "1664_25600_6144_32_32",
+      "1664_32768_1280_32_32",
+      "1664_4096_1280_32_32",
+      "1664_5120_8192_32_32",
+      "1856_1792_5120_32_32",
+      "1856_25600_6144_32_32",
+      "1856_32768_1280_32_32",
+      "1856_4096_1280_32_32",
+      "1856_5120_8192_32_32",
+      "5120_1152_5120_32_32",
+      "5120_5120_576_32_32",
+      "5888_1152_5120_32_32",
+      "5888_5120_576_32_32",
+      "6656_1152_5120_32_32",
+      "6656_5120_576_32_32",
+      "7424_1152_5120_32_32",
+      "7424_5120_576_32_32"
+    ],
+    "1": [
+      "2048_1792_5120_32_32",
+      "2048_32768_1280_32_32",
+      "2048_4096_1280_32_32",
+      "2048_5120_8192_32_32",
+      "8192_1152_5120_32_32",
+      "8192_5120_576_32_32",
+      "512_1792_5120_32_32",
+      "512_32768_1280_32_32",
+      "512_4096_1280_32_32",
+      "512_5120_8192_32_32",
+      "2048_1152_5120_32_32",
+      "2048_5120_576_32_32",
+      "1536_1792_5120_32_32",
+      "1536_32768_1280_32_32",
+      "1536_4096_1280_32_32",
+      "1536_5120_8192_32_32",
+      "6144_1152_5120_32_32",
+      "6144_5120_576_32_32",
+      "1024_1792_5120_32_32",
+      "1024_32768_1280_32_32",
+      "1024_4096_1280_32_32",
+      "1024_5120_8192_32_32",
+      "4096_1152_5120_32_32",
+      "4096_5120_576_32_32",
+      "1280_1792_5120_32_32",
+      "1280_32768_1280_32_32",
+      "1280_4096_1280_32_32",
+      "1280_5120_8192_32_32",
+      "1472_1792_5120_32_32",
+      "1472_32768_1280_32_32",
+      "1472_4096_1280_32_32",
+      "1472_5120_8192_32_32",
+      "1664_1792_5120_32_32",
+      "1664_32768_1280_32_32",
+      "1664_4096_1280_32_32",
+      "1664_5120_8192_32_32",
+      "1856_1792_5120_32_32",
+      "1856_32768_1280_32_32",
+      "1856_4096_1280_32_32",
+      "1856_5120_8192_32_32",
+      "5120_1152_5120_32_32",
+      "5120_5120_576_32_32",
+      "5888_1152_5120_32_32",
+      "5888_5120_576_32_32",
+      "6656_1152_5120_32_32",
+      "6656_5120_576_32_32",
+      "7424_1152_5120_32_32",
+      "7424_5120_576_32_32"
+    ]
+  },
+  "source_report_sha256": "69c1a57d6252909ba5df002a8b8ff6ff8e1053796fa3fbfdd4a4212de0423b27",
+  "scope": "Port of56 historical geometry choices to identical0.5.22 GEMM kernel AST. Only exact shape/dtype/stride/default-config matches use table. K32, arithmetic and all model computation retained. Fresh GPU operator/full-model/task gates required.",
+  "parent_table_sha256": "ca026372de187daaa64a54cf9fb70964278b6933c7f97e844db85e5856fadba0",
+  "historical_table_sha256": "bb86448e628e1e3f7f006f19cca4fcfed14dea052a661a1514d14522ded8f967"
+}

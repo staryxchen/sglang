@@ -1,0 +1,336 @@
+{
+  "source_sha256": {
+    "megamoe_cumem_probe_worker_v100.py": "cd7a2d6dea4a6891463f1cd31999c4d15f2033a63190e9f116ae21e187a8b75a"
+  },
+  "args": [
+    "docker",
+    "run",
+    "-d",
+    "--name",
+    "dsv41_official_0522_megamoe_cumem_probe_v100",
+    "--init",
+    "--gpus",
+    "all",
+    "--network",
+    "host",
+    "--ipc",
+    "host",
+    "--ulimit",
+    "memlock=-1",
+    "--cap-add",
+    "SYS_NICE",
+    "--security-opt",
+    "seccomp=unconfined",
+    "--device",
+    "/dev/infiniband",
+    "-v",
+    "/raid/dsv41_upstream_20261021/official_0522_megamoe_cumem_probe_v100:/results",
+    "-v",
+    "/raid/dsv41_upstream_20261021/megamoe_cumem_probe_worker_v100.py:/probe.py:ro",
+    "-e",
+    "PYTHONPATH=/opt/dsv41-triton371:/sgl-workspace/sglang/python",
+    "-e",
+    "NCCL_GIN_ENABLE=1",
+    "-e",
+    "NCCL_SHM_DISABLE=1",
+    "-e",
+    "FLASHINFER_CUDA_ARCH_LIST=12.0a",
+    "-e",
+    "FLASHINFER_WORKSPACE_BASE=/results/flashinfer_workspace",
+    "-v",
+    "/raid/dsv41_upstream_20261021/megamoe_overlay_cpu_v94b/flashinfer-fd7b6cc931096e458a958843abc6c993a0a49f10/flashinfer/moe_ep/backends/mega/kernel/sm120/mxfp4_mxfp8_bf16_cake:/opt/sglang/lib/python3.12/site-packages/flashinfer/moe_ep/backends/mega/kernel/sm120/mxfp4_mxfp8_bf16_cake:ro",
+    "-v",
+    "/raid/dsv41_upstream_20261021/megamoe_overlay_cpu_v94b/flashinfer-fd7b6cc931096e458a958843abc6c993a0a49f10/flashinfer/moe_ep/kernel_src/sm120/cake_mxfp4_megamoe:/opt/sglang/lib/python3.12/site-packages/flashinfer/moe_ep/kernel_src/sm120/cake_mxfp4_megamoe:ro",
+    "--entrypoint",
+    "sleep",
+    "sha256:0cab726f0c95b989afd929df0542dd4e741d3e5af94afa62f9e67fcdce6b6458",
+    "infinity"
+  ],
+  "status": "passed_cumem0_expected_rejection_cumem1_success",
+  "rows": [
+    {
+      "rank": 0,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 1,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 2,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 3,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 4,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 5,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 6,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 7,
+      "cumem": "0",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "expected_Device_API_rejection",
+      "error": "Check failed: (properties.deviceApiSupport) is false: NCCL communicator does not support the Device API"
+    },
+    {
+      "rank": 0,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 1,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 2,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 3,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 4,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 5,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 6,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "device_communicator_nonzero": true
+    },
+    {
+      "rank": 7,
+      "cumem": "1",
+      "nccl": [
+        2,
+        30,
+        7
+      ],
+      "window_bytes": 1048576,
+      "status": "passed_Device_API_and_symmetric_window",
+      "gin_available": true,
+      "lsa_reachable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "device_communicator_nonzero": true
+    }
+  ],
+  "stop_rc": 0,
+  "rc": 0,
+  "at_utc": "2026-10-23T06:43:22.443674+00:00",
+  "gpu_compute": ""
+}

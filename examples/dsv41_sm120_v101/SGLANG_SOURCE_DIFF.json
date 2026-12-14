@@ -1,0 +1,32 @@
+{
+  "python/sglang/srt/arg_groups/deepseek_v4_hook.py": {
+    "sha256": "798d8e3e50c29b89d1c4c31ff5e1928b7c71191984b860beb1cf92a999dca289",
+    "original_sha256": "22be4cd9588c99a0cdec9441a16603d3990bb2f54b7006efde4c2cd83abd3d71",
+    "kind": "modified"
+  },
+  "python/sglang/srt/layers/attention/deepseek_v4_backend.py": {
+    "sha256": "2efe8d34b06e6528d9a5e33f2ef4106601b27f5b9d11a593d0be4fb906431282",
+    "original_sha256": "fa5b728a2428a33a9f5eecbb3fd71f19eba9a765c975eba66af343d78ba1b2d6",
+    "kind": "modified"
+  },
+  "python/sglang/srt/layers/attention/dsv4/v41_indexer/__init__.py": {
+    "sha256": "b2367024945ab645a71b815e2946e7ae2a027138ef2fab8bd1a3e084c5e8cb5b",
+    "original_sha256": "2a859306852e351e99d140162bfaa82a4e956d26407da5473f87fbfb62c9c96d",
+    "kind": "modified"
+  },
+  "python/sglang/srt/model_executor/runner/base_runner.py": {
+    "sha256": "496824e7e3ddad2051aa37c055c7c293b288a641b0427a2ac4a8f772ae1869f8",
+    "original_sha256": "8c34ee638b87b475099c1ef8823014a81fb62b3a8f4e4e1dc4a737c3bd70d178",
+    "kind": "modified"
+  },
+  "python/sglang/srt/model_executor/runner/eager_runner.py": {
+    "sha256": "198f6442ff2b92a64718a1ec8eaf0e51495c3e006cac11816ab212fab5e6e17f",
+    "original_sha256": "76c5df2a68505b80d286a7c99ed9ba28955eb6396ead2942d752d7ec35eae56b",
+    "kind": "modified"
+  },
+  "python/sglang/srt/models/deepseek_v4.py": {
+    "sha256": "94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968",
+    "original_sha256": "eeaa3ab04c6029be913d49ea43cff7c12c97e5844735ce16ca472c3cb61b5668",
+    "kind": "modified"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "release": "V101",
+  "filename": "dsv41_v101_triton371_cp312_linux_x86_64.tar.gz",
+  "sha256": "2d1a94c226c279c2725165fa49ee1c9563dd49d20461b2cdbdd2b8f58e7a3ad9",
+  "size_bytes": 210831717,
+  "format": "tar.gz",
+  "python": "3.12",
+  "platform": "linux_x86_64",
+  "target": "/opt/dsv41-triton371",
+  "version": "3.7.1",
+  "origin": "Frozen V101 compiler runtime. Its binary build differs from the PyPI triton 3.7.1 wheel; do not substitute solely by version number.",
+  "old_image_required_at_customer": false,
+  "archive_network_required_at_build": false,
+  "files_manifest": "compiler_runtime_sha256.json"
+}

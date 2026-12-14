@@ -1,0 +1,15 @@
+{
+  "status": "passed_cpu_hardware_dense_import_and_guard",
+  "cuda_available": false,
+  "cases": 8,
+  "scale_cases": 8,
+  "factory_install_passed": true,
+  "runtime_sha256": "4ee4129e7541c26f95e5f6d6056d770a5000becc1f738cb44fb7347dc7b5602e",
+  "kernel_sha256": "bc6fc8bba7b639c1fbd5b294ebaab2bb8eca1df29449c1a54b4a931b3a809e25",
+  "selection_sha256": "8a9b4fd7e4b9f2b63772a0cd7d0d5efbbe88023ce2cf92a95bc217625fd21351",
+  "native_source_sha256": {
+    "fp8": "2ad20c0d7d399d597230bf32aa85c7d470fb96f5c3ca32c498179292c2e6595c",
+    "fp8_utils": "31ee485f151f504d70a7c7e7e99d067d8fc412c9c3434ce0336545927b0585e6"
+  },
+  "scope": "CPU import, actual guard expression and scale-contract checks; no GPU calls."
+}

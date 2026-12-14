@@ -1,0 +1,78 @@
+{
+  "release": "V101",
+  "status": "passed",
+  "validated_at_utc": "2026-10-26T06:58:37.368381+00:00",
+  "image_id": "sha256:4a4bf04372c844f8e91239e3efc52753925b4d4ccfed1fa933d539e84bdd977d",
+  "source_integrity": {
+    "frozen_runtime_files": 106,
+    "upstream_backend_files": 35,
+    "installed_overlay_check_files": 36,
+    "all_match_original_v101": true
+  },
+  "benchmark": {
+    "prefix_ratio": 0.92,
+    "seed": 20260924,
+    "output_tokens": 1,
+    "throughput_rounds": 1,
+    "throughput_requests": 360,
+    "sequential_ttft_trials": 30,
+    "metric": "Nominal uncached suffix tokens divided by measured wall seconds",
+    "rows": [
+      {
+        "isl": 51200,
+        "suffix_tokens": 4096,
+        "requests": 85,
+        "throughput_tokens_s": 36165.5345661112,
+        "single_ttft_max_s": 0.15497754979878664,
+        "measurement_checks_passed": true
+      },
+      {
+        "isl": 61440,
+        "suffix_tokens": 4916,
+        "requests": 70,
+        "throughput_tokens_s": 37122.31781483484,
+        "single_ttft_max_s": 0.1814840231090784,
+        "measurement_checks_passed": true
+      },
+      {
+        "isl": 71680,
+        "suffix_tokens": 5735,
+        "requests": 60,
+        "throughput_tokens_s": 36443.58540276921,
+        "single_ttft_max_s": 0.22759882733225822,
+        "measurement_checks_passed": true
+      },
+      {
+        "isl": 81920,
+        "suffix_tokens": 6554,
+        "requests": 55,
+        "throughput_tokens_s": 37435.00156717765,
+        "single_ttft_max_s": 0.2552295420318842,
+        "measurement_checks_passed": true
+      },
+      {
+        "isl": 92160,
+        "suffix_tokens": 7373,
+        "requests": 45,
+        "throughput_tokens_s": 37861.85013880068,
+        "single_ttft_max_s": 0.28998875338584185,
+        "measurement_checks_passed": true
+      },
+      {
+        "isl": 102400,
+        "suffix_tokens": 8192,
+        "requests": 45,
+        "throughput_tokens_s": 38498.38777274723,
+        "single_ttft_max_s": 0.25721929781138897,
+        "measurement_checks_passed": true
+      }
+    ]
+  },
+  "startup_and_cache_checks_passed": true,
+  "actual_eight_rank_megamoe_and_bounded_replay_pre_post_checks_passed": true,
+  "measurement_audit_passed": true,
+  "owned_container_stopped": true,
+  "gpu_compute_processes_after_validation": "",
+  "whole_model_task_accuracy_evaluated": false,
+  "scope": "This validation uses the delivered V101 image and portable launcher. Historical reference results are listed separately in RESULTS.json."
+}

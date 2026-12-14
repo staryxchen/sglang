@@ -1,0 +1,132 @@
+{
+  "at_utc": "2026-10-23T06:28:43.362423+00:00",
+  "rc": 0,
+  "args": [
+    "docker",
+    "run",
+    "--rm",
+    "--runtime",
+    "runc",
+    "--cpus",
+    "2",
+    "--memory",
+    "8g",
+    "--network",
+    "none",
+    "-e",
+    "CUDA_VISIBLE_DEVICES=",
+    "-e",
+    "PYTHONPATH=/opt/dsv41-triton371:/cpu:/sgl-workspace/sglang/python",
+    "-v",
+    "/raid/dsv41_upstream_20261021/megamoe_weights_cpu_v98:/cpu",
+    "--entrypoint",
+    "python3",
+    "sha256:0cab726f0c95b989afd929df0542dd4e741d3e5af94afa62f9e67fcdce6b6458",
+    "/cpu/check_megamoe_weights_cpu_v98.py"
+  ],
+  "source_sha256": {
+    "megamoe_weight_adapter_v98.py": "f7ee3c529d417398c0f924eaa54c6fae0a7c3d02d82fb46253321c53a22d8cb8",
+    "check_megamoe_weights_cpu_v98.py": "5a91d08944d7bb8c1e4a8ce683ca8469ed4e181d48de5078ba4a5b6109bbbceb"
+  },
+  "stderr_tail": "",
+  "result": {
+    "status": "passed_lossless_weight_conversion_cpu",
+    "cases": 16,
+    "rows": [
+      {
+        "kind": "routed_packed_bytes_and_swizzled_scales",
+        "experts": 2,
+        "hidden": 512,
+        "intermediate": 256
+      },
+      {
+        "kind": "routed_packed_bytes_and_swizzled_scales",
+        "experts": 1,
+        "hidden": 5120,
+        "intermediate": 2304
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 2,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "ue8m0"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 2,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "fp32_exact_power2"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 4,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "ue8m0"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 4,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "fp32_exact_power2"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 8,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "ue8m0"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 8,
+        "hidden": 512,
+        "intermediate": 256,
+        "scale": "fp32_exact_power2"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 8,
+        "hidden": 5120,
+        "intermediate": 2304,
+        "scale": "ue8m0"
+      },
+      {
+        "kind": "shared_TP_reassembly",
+        "ranks": 8,
+        "hidden": 5120,
+        "intermediate": 2304,
+        "scale": "fp32_exact_power2"
+      },
+      {
+        "kind": "reject_inexact_or_invalid_scale",
+        "value": "0.0"
+      },
+      {
+        "kind": "reject_inexact_or_invalid_scale",
+        "value": "-1.0"
+      },
+      {
+        "kind": "reject_inexact_or_invalid_scale",
+        "value": "1.5"
+      },
+      {
+        "kind": "reject_inexact_or_invalid_scale",
+        "value": "inf"
+      },
+      {
+        "kind": "reject_inexact_or_invalid_scale",
+        "value": "nan"
+      },
+      {
+        "kind": "reject_nan_ue8m0"
+      }
+    ],
+    "adapter_sha256": "f7ee3c529d417398c0f924eaa54c6fae0a7c3d02d82fb46253321c53a22d8cb8",
+    "cuda_initialized": false,
+    "scope": "CPU byte layouts and rejection of nonrepresentable scales only. No GPU model integration or checkpoint accuracy qualification."
+  }
+}

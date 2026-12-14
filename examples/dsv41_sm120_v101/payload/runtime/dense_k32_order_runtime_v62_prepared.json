@@ -1,0 +1,15 @@
+{
+  "status": "prepared_not_launched",
+  "parent": "dense_schedule_0522_v29.py",
+  "parent_sha256": "d2c54cc80e666718a28909e17f396b9fd4e08b1bee3d1db75ae07d147ce035cd",
+  "hook": "dense_k32_order_0522_v62.py",
+  "hook_sha256": "4ee4129e7541c26f95e5f6d6056d770a5000becc1f738cb44fb7347dc7b5602e",
+  "kernel": "dense_mxfp8_k32_order_v61.py",
+  "kernel_sha256": "bc6fc8bba7b639c1fbd5b294ebaab2bb8eca1df29449c1a54b4a931b3a809e25",
+  "selection_sha256": "8a9b4fd7e4b9f2b63772a0cd7d0d5efbbe88023ce2cf92a95bc217625fd21351",
+  "scope": "Use only five byte-exact, faster K32-order dense families on V52 math.",
+  "new_model_accuracy_or_performance_claim": false,
+  "instrumentation_revision": "Separate hardware and geometry shadows when both routes share a shape; inference weights use a None version marker while ordinary weights retain their update counter.",
+  "startup_repair": "Move existing state assignment before new metadata writes. Dispatch, GEMM arithmetic, guard expressions and counters unchanged.",
+  "byte_exact_operator_selection": true
+}

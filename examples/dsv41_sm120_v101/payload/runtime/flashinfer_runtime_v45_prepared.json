@@ -1,0 +1,19 @@
+{
+  "status": "prepared_not_model_qualified",
+  "parent_hook": "cached_tensorcore_head32_0522_v33.py",
+  "parent_sha256": "a801e7e37f7700b8e53df1a4b0e727d52a094414542489a5840900fd68ac5f12",
+  "hook_sha256": "b2191d9dbe7004b0be251e3d5bf85faffd1466d861fe2fae40707987165b0244",
+  "helper_sha256": "af2a771a7d6c3479c410495f4f998ebef829b0aae81d0247d3b1d6e06a82c6c7",
+  "cold_and_native_fallback_branch_ast_identical": true,
+  "unchanged_function_asts": [
+    "build_forward_batch",
+    "load_forward_batch",
+    "forward",
+    "decoded_for",
+    "scratch_for"
+  ],
+  "existing_h32_shadow_threshold": 0.99999,
+  "fi_shadow_threshold": 0.97,
+  "selected_only_inside_existing_hot_candidate_branch": true,
+  "scope": "Cold/fullpredecode/guard20 PV and readonly initial-cache metadata functions byte-for-byte AST unchanged. Only hot selected FI geometry branches before current H32 path. FI references are real H32 executions during capture, marked flashinfer_reference; timed FI calls do not pretend to execute H32 or fabricate PTX metadata."
+}

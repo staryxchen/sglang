@@ -1,0 +1,91 @@
+{
+  "status": "passed_cpu_import_and_shape_selector",
+  "cuda_available": false,
+  "cases": 22,
+  "helper_sha256": "f9de175e3f6a40cab01a10fb63f6581122507586ae472e34254afa48d7f90f4c",
+  "runtime_sha256": "c9082b8dc3d42157bc3025389c93d600c0e5f02bd94e3a7b1277b384cc64c4a7",
+  "native_metadata": {
+    "version": "0.7.1",
+    "threshold": 0.97,
+    "helper_sha256": "f9de175e3f6a40cab01a10fb63f6581122507586ae472e34254afa48d7f90f4c",
+    "selection_sha256": "06d4307ad6c6f60604997d57a1a204f75f7366aa8994b2c6827e28fb7c9504a7",
+    "native_manifest_sha256": "4ccb8ea2a172edcbc92ac8ee6a2d0557554e92e718150404f0b741d939a7bed3",
+    "native_source_sha256": {
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_calibration.py": "7e9a7c3caca18e9e576f86ac29d6f17c78020eff370b77e6b169a91ad15947a2",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_dsv4_nvfp4.py": "c153095baa7efb79765b581b9cabe811f8522412ab05e8f3d0c0be91b5dd6d5f",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_prepared.py": "bda9a9d24387bb1ed410b89695deb0bb526267d4b5871647488fb645c67672a3",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_execution.py": "455b25598776616ae2b48178302bac35c04f6f86ef62ca8ac3ae1e79ea43148f",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_api.py": "d39c8df711823f4c4b0b7d906174f64548643d181f39667d0e82a80f41fb6cdb",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/__init__.py": "062941978b6429ada98966e55c0aa1a560b5cc38abb3c99827f0fc9629890307",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_policy.py": "cb1d76de87342ad939b149367b4c200d59dead049fb1330be28ff379ebae7bd2",
+      "/opt/sglang/lib/python3.12/site-packages/flashinfer/mla/_sparse_mla_sm120/_dsv4_nvfp4_policy.py": "2408ce94809b2a4d2649a6416de6f010f162b541a153cb1647ac619dbe8a3578"
+    },
+    "page_split_source_sha256": "54e0d145a4a268af2ed1459abc0c98cac0b5d9a752e309f46b95ea03fa1eee29",
+    "selected_families": [
+      [
+        512,
+        512,
+        128
+      ],
+      [
+        512,
+        512,
+        256
+      ],
+      [
+        640,
+        512,
+        128
+      ],
+      [
+        640,
+        512,
+        256
+      ],
+      [
+        736,
+        512,
+        128
+      ],
+      [
+        736,
+        512,
+        256
+      ],
+      [
+        832,
+        512,
+        128
+      ],
+      [
+        832,
+        512,
+        256
+      ],
+      [
+        928,
+        512,
+        128
+      ],
+      [
+        928,
+        512,
+        256
+      ],
+      [
+        1024,
+        512,
+        128
+      ],
+      [
+        1024,
+        512,
+        256
+      ]
+    ],
+    "native_cpp_manifest_sha256": "8c522493e95b6f3fadb775a956c225f81b22a2041d17652c97e03341563c869d",
+    "numeric_route": "DSV4dualBF16QK_FP8PV",
+    "scope": "Native FI0.7.1 dual BF16QK/FP8PV hot512 MLA; touched-page conversion is inside every call.\n\nOnly operator-qualified query2048/TopK512/page128-or256 shapes are eligible.\nThe caller supplies hot EXTEND provenance. Captured calls consume FI outputs\nand compare unconsumed H32 shadows; timed calls do not run reference checks.\n"
+  },
+  "scope": "Actual image CPU imports, native source/version identity and ten exact shape-selector cases. No GPU kernels, model forwards, precision or performance qualified here."
+}

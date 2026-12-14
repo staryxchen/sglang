@@ -1,0 +1,26 @@
+{
+  "status": "different",
+  "public_wheel_files": 353,
+  "differences": [
+    "triton/__init__.py",
+    "triton/_C/libproton.so",
+    "triton/_C/libtriton.so",
+    "triton/instrumentation/libGPUInstrumentationTestLib.so",
+    "triton/plugins/libMLIRDialectPlugin.so",
+    "triton/plugins/libMLIRDialectPlugin.so.23.0git",
+    "triton/plugins/libTritonPluginsTestLib.so"
+  ],
+  "all_package_bytes_identical": false,
+  "gpu_used": false,
+  "wheel": {
+    "name": "triton",
+    "version": "3.7.1",
+    "python_abi": "cp312",
+    "platform": "linux_x86_64",
+    "filename": "triton-3.7.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/c4/6f/fb96d15db6f36d6eae4cafb998c2e0353bf59d7c4ea1662d7497f269134a/triton-3.7.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "7e40869937a68206ec70d7f25bb7ec6433cb083f9135e1f36dbd318dc449a728",
+    "size_bytes": 197719725,
+    "source": "https://pypi.org/pypi/triton/3.7.1/json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-10-22T16:39:05.080357+00:00",
+  "threshold": 0.97,
+  "acceptance": "Cosine similarity >=0.97 for each compared output tensor and each full-vocabulary model logits vector. Byte differences are diagnostic only.",
+  "user_confirmed": true,
+  "operator_scope": "8 captured prefill inputs plus all-masked and variable-length inputs; O and finite LSE compared separately. Matching signed infinity masks required; NaN cannot be cosine-qualified. Zero vectors equal only if both are zero. Per-row cosine, max abs and RMS are diagnostics, not additional acceptance thresholds.",
+  "model_scope": "Model-level adoption also requires final-logits cosine qualification on matched inputs. Operator pass alone is not a model accuracy claim. Long-context retrieval and generation comparisons required before recommending adoption; similarity alone is not task-quality equivalence.",
+  "semantics": "Retain full computation and existing benchmark workload; no truncation or bounded replay is authorized by this numeric-policy update.",
+  "previous_threshold": 0.98,
+  "user_instruction": "好的请继续，可以适当放松精度要求，不要太离谱就行",
+  "historical_policy_file": "cosine_acceptance_policy_0p98_20261023.json",
+  "historical_policy_sha256": "b73f091a90534dbee305a7133a791961a90b5e17cd1ccf12e2969fa0344c19c4",
+  "numeric_threshold_explicitly_user_specified": false,
+  "threshold_selection": "Assistant operational choice under explicit moderate-relaxation authorization, announced0.97; stable repeats and task checks remain. Do not infer task quality from cosine alone."
+}

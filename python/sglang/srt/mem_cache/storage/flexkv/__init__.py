@@ -1,0 +1,175 @@
+"""FlexKV-backed RadixCache integration for sglang.
+
+Two ways to select this backend at server launch:
+
+1. ``--enable-flexkv`` (default chain in ``default_radix_cache_factory``)
+2. ``--radix-cache-backend=flexkv`` (explicit registry path)
+
+Importing this package registers the explicit name with the registry,
+so the second form is available without further wiring.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+
+from sglang.srt.mem_cache.registry import register_radix_cache_backend
+from sglang.srt.runtime_context import get_memory, get_serving
+
+logger = logging.getLogger(__name__)
+
+
+def _flexkv_factory(ctx):
+    """Build a :class:`FlexKVRadixCache` from a ``TreeCacheBuildContext``.
+
+    ``TreeCacheBuildContext`` carries TP rank/size and the TP group
+    coordinator, but not PP/CP. We pick those up from ``get_parallel()``;
+    FlexKV needs them to fan out lookup/store decisions across the full
+    TP × CP × PP topology.
+    """
+    if get_serving().enable_streaming_session:
+        # StreamingSession can retain KV without calling the inner cache's
+        # completion hooks. It cannot currently commit FlexKV restore leases.
+        raise ValueError("FlexKV does not support --enable-streaming-session yet")
+    if ctx.enable_hierarchical_cache:
+        raise ValueError("FlexKV cannot be combined with --enable-hierarchical-cache")
+    if ctx.is_hybrid_ssm:
+        from sglang.srt.arg_groups.overrides import resolving_view
+
+        mamba_args = resolving_view(ctx.server_args)
+        if getattr(mamba_args, "dllm_algorithm", None) is not None:
+            # DLLM prepares batches without the FlexKV deferred-restore seal.
+            raise NotImplementedError("FlexKV Mamba does not support DLLM scheduling")
+        if ctx.is_hybrid_swa:
+            raise NotImplementedError("FlexKV does not support SWA + Mamba yet")
+        if ctx.params.disable:
+            raise ValueError("FlexKV Mamba requires radix-owned frozen checkpoints")
+        if getattr(mamba_args, "disaggregation_mode", "null") not in (
+            None,
+            "null",
+            "prefill",
+        ):
+            raise NotImplementedError("FlexKV Mamba does not support PD decode")
+        if getattr(mamba_args, "speculative_algorithm", None) is not None:
+            raise NotImplementedError("FlexKV Mamba does not support speculative decoding")
+        if getattr(mamba_args, "attn_cp_size", 1) != 1 or (
+            getattr(mamba_args, "pp_size", 1) != 1
+            and getattr(mamba_args, "nnodes", 1) != 1
+        ):
+            raise NotImplementedError("FlexKV Mamba currently supports single-node TP/PP only, not CP or multi-node PP")
+    if ctx.params.is_eagle:
+        # N bigram KV slots depend on N+1 raw tokens. The connector's token-only
+        # key uses N tokens and would drop the distinguishing boundary token.
+        raise ValueError(
+            "FlexKV does not support EAGLE-style bigram cache keys yet: "
+            "the connector cannot preserve the extra boundary token. "
+            "Disable FlexKV or use a speculative mode without bigram cache keys."
+        )
+
+    try:
+        from flexkv.integration.sglang.connector import FlexKVConnector  # noqa: F401
+    except ImportError as exc:
+        try:
+            import flexkv  # noqa: F401
+        except ImportError:
+            raise RuntimeError(
+                "FlexKV is not installed. Please install the FlexKV package "
+                "to use --enable-flexkv."
+            ) from exc
+        raise RuntimeError(
+            f"FlexKV is installed but incompatible version: {exc}."
+        ) from exc
+
+    from sglang.srt.mem_cache.storage.flexkv.flexkv_radix_cache import (
+        FlexKVRadixCache,
+    )
+    from sglang.srt.runtime_context import get_parallel
+
+    server_args = ctx.server_args
+    if get_memory().flexkv_config_file and not os.environ.get("FLEXKV_CONFIG_PATH"):
+        os.environ["FLEXKV_CONFIG_PATH"] = get_memory().flexkv_config_file
+
+    # PP group is always available; attn TP / attn CP groups may share
+    # the regular TP group when attn DP is off — that's fine, the
+    # connector treats size-1 groups as no-ops.
+    try:
+        pp_group = get_parallel().pp_group
+    except (RuntimeError, AssertionError):
+        pp_group = None
+    try:
+        attn_tp_group = get_parallel().attn_tp_group
+    except (RuntimeError, AssertionError):
+        attn_tp_group = ctx.tp_group
+    try:
+        attn_cp_group = get_parallel().attn_cp_group
+    except (RuntimeError, AssertionError):
+        attn_cp_group = None
+
+    # PP / CP ranks: use the group's own rank_in_group view if available;
+    # fall back to 0 for single-rank dims.
+    pp_rank = pp_group.rank_in_group if pp_group is not None else 0
+    attn_cp_rank = attn_cp_group.rank_in_group if attn_cp_group is not None else 0
+    # TpModelWorker no longer carries a ParallelState; ranks are published to
+    # the runtime context before the tree cache is built.
+    parallel_state = get_parallel()
+    # `--attn-dp-size N` resolves to enable_dp_attention=False, so key on the
+    # resolved attention-DP width instead of the deprecated flag.
+    if getattr(parallel_state, "attn_dp_size", 1) > 1:
+        dp_rank = getattr(parallel_state, "attn_dp_rank", 0)
+    else:
+        dp_rank = getattr(parallel_state, "dp_rank", 0) or 0
+
+    common_kwargs = dict(
+        params=ctx.params,
+        model_config=ctx.model_config,
+        server_args=server_args,
+        tp_rank=ctx.tp_rank,
+        dp_rank=dp_rank,
+        pp_rank=pp_rank,
+        attn_cp_rank=attn_cp_rank,
+        tp_group=ctx.tp_group,
+        pp_group=pp_group,
+        attn_tp_group=attn_tp_group,
+        attn_cp_group=attn_cp_group,
+    )
+
+    encoder_replay = bool(
+        getattr(server_args, "enable_encoder_swa_bounded_replay", False)
+    )
+    if ctx.is_hybrid_swa or ctx.is_hybrid_ssm or encoder_replay:
+        from sglang.srt.mem_cache.storage.flexkv.flexkv_hybrid_radix_cache import (
+            FlexKVHybridRadixCache,
+        )
+        from sglang.srt.mem_cache.unified_cache.components import ComponentType
+        from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
+
+        if ctx.is_hybrid_ssm:
+            from sglang.srt.mem_cache.registry import create_unified_radix_cache
+
+            inner_cache = create_unified_radix_cache(ctx)
+        else:
+            ctx.params.tree_components = (
+                (ComponentType.FULL, ComponentType.SWA)
+                if ctx.is_hybrid_swa
+                else (ComponentType.FULL,)
+            )
+            inner_cache = UnifiedRadixCache(ctx.params)
+        return FlexKVHybridRadixCache(
+            inner_cache=inner_cache,
+            **common_kwargs,
+        )
+
+    return FlexKVRadixCache(
+        tp_size=ctx.tp_size,
+        **common_kwargs,
+    )
+
+
+try:
+    register_radix_cache_backend("flexkv", _flexkv_factory)
+except ValueError as exc:
+    # The registry refuses duplicates. Importing this package twice
+    # (e.g. via both --enable-flexkv and --radix-cache-backend=flexkv)
+    # is fine — log and move on.
+    logger.debug("flexkv backend already registered: %s", exc)

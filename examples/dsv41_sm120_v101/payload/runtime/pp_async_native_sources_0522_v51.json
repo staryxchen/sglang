@@ -1,0 +1,10 @@
+{
+  "status": "actual_image_source_identity_verified",
+  "files": {
+    "python/sglang/srt/managers/scheduler_pp_mixin.py": "579e1ae48ee80ebe3eb90406a8a9b730e259dc07f3e8678c6fcee54611af7741",
+    "python/sglang/srt/managers/scheduler.py": "ab23556739fc4a1a089da5d33f8cb925c14b7c68ae564294b5ed13d96b427c36",
+    "python/sglang/srt/arg_groups/fields/parallel.py": "eab9e02a1fa076b16112a1d6268a74e1988b8001628acd9fde39540998598270"
+  },
+  "source_container": "dsv41_official_0522_fi_bf16split_diagnostic_v50",
+  "scope": "CPU source hash read only, no async behavior/performance trial yet."
+}

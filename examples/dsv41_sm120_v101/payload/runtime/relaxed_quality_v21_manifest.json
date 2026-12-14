@@ -1,0 +1,30 @@
+{
+  "fixture_sha256": "31e4ea9f0b33dff7420746085fed35c92e0a5d804d0c60a4ca759b7e8607c4e1",
+  "reference_report_sha256": "a9121d4291701911972f451af8b90ea81de6c9cad3dd8c2b032c40b604be23d1",
+  "selected_case_ids": [
+    "arithmetic_00",
+    "arithmetic_01",
+    "code_trace_00",
+    "code_trace_01",
+    "long_102400_archive0_suffix_revision",
+    "long_102400_archive0_two_record_sum",
+    "long_51200_archive0_suffix_revision",
+    "long_51200_archive0_two_record_sum",
+    "long_61440_archive0_suffix_revision",
+    "long_61440_archive0_two_record_sum",
+    "long_71680_archive0_suffix_revision",
+    "long_71680_archive0_two_record_sum",
+    "long_81920_archive0_suffix_revision",
+    "long_81920_archive0_two_record_sum",
+    "long_92160_archive0_suffix_revision",
+    "long_92160_archive0_two_record_sum",
+    "rule_following_00",
+    "rule_following_01",
+    "word_problem_00",
+    "word_problem_01"
+  ],
+  "expected_cases": 20,
+  "expected_answers": 40,
+  "reference_correct": 40,
+  "scope": "Two repeats of20 preselected tasks: eight short arithmetic/code/rules/word problems, twelve long multi-record-sum/suffix-revision cases covering50K..100K with92%prefix. Limited regression check, not general task quality certification."
+}

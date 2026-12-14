@@ -1,0 +1,13 @@
+{
+  "status": "prepared_not_launched",
+  "parent": "dense_schedule_0522_v29.py",
+  "parent_sha256": "d2c54cc80e666718a28909e17f396b9fd4e08b1bee3d1db75ae07d147ce035cd",
+  "hook": "dense_hardware_0522_v58.py",
+  "hook_sha256": "1770009a8f34a53d3878a55dca3c677ca2bb74911da21a52b1ca9d07b0ed583f",
+  "kernel": "dense_mxfp8_k32_v56b.py",
+  "kernel_sha256": "2040cb62020ae37e50b60b4a84d93230c5c20157a1840a30c6ca15bf35104da9",
+  "selection_sha256": "c777c3870821662232cba2c647c9d324132249b8f6336d02b6160c8a1a6ece09",
+  "scope": "Prepare exact-shape hardware dense dispatch on the qualified V29 fallback.\n\nScope guard: the actual FP8 linear method must request native UE8M0 activation\nquantization, and static weight scales must be exact positive normal powers of\ntwo. Unknown/prequantized inputs keep the prior geometry-only implementation.\n",
+  "new_model_accuracy_or_performance_claim": false,
+  "instrumentation_revision": "Separate hardware and geometry shadows when both routes share a shape; inference weights use a None version marker while ordinary weights retain their update counter."
+}

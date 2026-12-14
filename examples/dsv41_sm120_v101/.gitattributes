@@ -1,0 +1,4 @@
+# Preserve frozen release bytes and their embedded SHA256 checks.
+** -text
+payload/runtime/** -whitespace
+third_party/flashinfer_overlay/** -whitespace

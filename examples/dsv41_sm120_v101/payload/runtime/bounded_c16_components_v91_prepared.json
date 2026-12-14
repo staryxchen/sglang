@@ -1,0 +1,21 @@
+{
+  "status": "prepared_not_cpu_tested",
+  "query_counts": [
+    512,
+    640,
+    736,
+    832,
+    928,
+    1024,
+    2048
+  ],
+  "selector_cases": 24,
+  "helper_run_ast_unchanged": true,
+  "all_hook_function_asts_unchanged": true,
+  "source_sha256": {
+    "flashinfer_bounded_c16_selection_v91.json": "71a2b01f725062e01f114a4c24b879a9db58305c2c506e59c41ecb600a811c19",
+    "flashinfer_hot_mla_bounded_c16_v91.py": "8798387ca53af60564d6a5a0251a28edcd1d7690b809548d58ee409e73d390ab",
+    "cached_flashinfer_bounded_c16_v91.py": "41a2c2593af6288d87ed02b84cb8f21f7a1078431c666c0cced3786ac0642ccf",
+    "check_flashinfer_bounded_c16_cpu_v91.py": "ad0a26a1e788c72056678311569ee91951f44ede4a7e4fee438cd37e2fa6cf77"
+  }
+}

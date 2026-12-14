@@ -1,0 +1,42 @@
+{
+  "release": "V101",
+  "git_repository": "https://github.com/sgl-project/sglang.git",
+  "git_tag": "v0.5.22",
+  "base_commit": "baa9befa381511cd4d56f83980951e5a45fffc6d",
+  "official_image": "lmsysorg/sglang@sha256:5fc09edb6a0bb1d5b6992b543723c66d08f86d7a507e951e87e0d05db4ac766e",
+  "delivered_image": "dsv41-flash-sm120:v101-20261026",
+  "delivered_image_id": "sha256:4a4bf04372c844f8e91239e3efc52753925b4d4ccfed1fa933d539e84bdd977d",
+  "flashinfer_package": "0.7.1",
+  "flashinfer_overlay_origin_commit": "fd7b6cc931096e458a958843abc6c993a0a49f10",
+  "triton": "3.7.1",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "ptxas_sha256": "daba837a68265cae38c832d13399b61dab811891de9b8914defddef143b849f2",
+  "direct_sglang_source_files_changed": 6,
+  "frozen_runtime_files": 106,
+  "flashinfer_overlay_files": 36,
+  "topology": {
+    "pp": 1,
+    "tp": 8,
+    "cp": 8,
+    "ep": 8
+  },
+  "full_model_task_accuracy_evaluated": false,
+  "old_custom_image_required": false,
+  "compiler_dependency": {
+    "release": "V101",
+    "filename": "dsv41_v101_triton371_cp312_linux_x86_64.tar.gz",
+    "sha256": "2d1a94c226c279c2725165fa49ee1c9563dd49d20461b2cdbdd2b8f58e7a3ad9",
+    "size_bytes": 210831717,
+    "format": "tar.gz",
+    "python": "3.12",
+    "platform": "linux_x86_64",
+    "target": "/opt/dsv41-triton371",
+    "version": "3.7.1",
+    "origin": "Frozen V101 compiler runtime. Its binary build differs from the PyPI triton 3.7.1 wheel; do not substitute solely by version number.",
+    "old_image_required_at_customer": false,
+    "archive_network_required_at_build": false,
+    "files_manifest": "compiler_runtime_sha256.json"
+  },
+  "compiler_stage": "Extract the checksum-pinned compiler dependency archive in a stage based on the official 0.5.22 image; no previous custom image is used."
+}

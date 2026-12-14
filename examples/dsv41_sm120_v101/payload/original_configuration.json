@@ -1,0 +1,186 @@
+{
+  "image": "sha256:0cab726f0c95b989afd929df0542dd4e741d3e5af94afa62f9e67fcdce6b6458",
+  "base_image": "lmsysorg/sglang@sha256:5fc09edb6a0bb1d5b6992b543723c66d08f86d7a507e951e87e0d05db4ac766e",
+  "environment": {
+    "TRITON_PTXAS_BLACKWELL_PATH": "/usr/local/cuda/bin/ptxas",
+    "SGLANG_DSV41_TORCH_PREFILL_INDEXER": "0",
+    "SGLANG_DSV41_PP2_CP4": "0",
+    "SGLANG_DSV41_PP1_CP8": "1",
+    "SGLANG_ENABLE_DSV41_ENGRAM_HOST_TABLE": "1",
+    "SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT": "per_rank",
+    "SGLANG_SM120_FLASHMLA_BACKEND": "triton",
+    "SGLANG_FLASHINFER_MOE_FUSED_FINALIZE": "0",
+    "NCCL_GIN_ENABLE": "1",
+    "NCCL_CUMEM_ENABLE": "1",
+    "FLASHINFER_CUDA_ARCH_LIST": "12.0a",
+    "FLASHINFER_WORKSPACE_BASE": "/results/flashinfer_workspace",
+    "SGLANG_OPT_USE_MULTI_STREAM_OVERLAP": "0",
+    "NCCL_SHM_DISABLE": "1",
+    "NCCL_DEBUG": "INFO",
+    "NCCL_DEBUG_SUBSYS": "INIT,GRAPH,NET",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "PYTHONPATH": "/opt/dsv41-triton371:/results/diagnostic:/sgl-workspace/sglang/python"
+  },
+  "cmd": [
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/models/DeepSeek-V4.1-Flash",
+    "--served-model-name",
+    "DeepSeek-V4.1-Flash",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8010",
+    "--tp-size",
+    "8",
+    "--pp-size",
+    "1",
+    "--attn-cp-size",
+    "8",
+    "--ep-size",
+    "8",
+    "--enable-decoder-swa-bounded-replay",
+    "--enable-prefill-cp",
+    "--cp-strategy",
+    "interleave",
+    "--moe-runner-backend",
+    "flashinfer_mxfp4",
+    "--moe-a2a-backend",
+    "none",
+    "--cpu-offload-gb",
+    "0",
+    "--offload-group-size",
+    "0",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--disable-overlap-schedule",
+    "--skip-server-warmup",
+    "--context-length",
+    "106496",
+    "--max-total-tokens",
+    "131072",
+    "--chunked-prefill-size",
+    "32768",
+    "--max-prefill-tokens",
+    "32768",
+    "--max-running-requests",
+    "16",
+    "--mem-fraction-static",
+    ".91",
+    "--enable-cache-report",
+    "--watchdog-timeout",
+    "1200",
+    "--forward-hooks",
+    "[{\"name\": \"final_logits_capture_0522\", \"target_modules\": [\"\"], \"hook_factory\": \"final_logits_capture_0522_cp8_dense_quantwire_epilogue_v39:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/final_logits\"}}, {\"name\": \"historical_attention\", \"target_modules\": [\"\"], \"hook_factory\": \"cached_flashinfer_bounded_c32_v92:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/historical_attention\", \"selection\": \"/results/diagnostic/tc_head_tiles_v32_selection.json\", \"selection_sha256\": \"11b6ea8612d85cbefee19fd1b2d68793ed4368a976dd4e2710680c5191183009\", \"guard_exponent\": 20, \"pv_dimension_block\": 128, \"pv_num_warps\": 4, \"flashinfer_selection\": \"/results/diagnostic/flashinfer_bounded_c32_selection_v92.json\", \"flashinfer_manifest\": \"/results/diagnostic/flashinfer071_native_v44_cpu_manifest.json\"}}, {\"name\": \"fixed_reduce_mhc\", \"target_modules\": [\"\"], \"hook_factory\": \"reduce_mhc_bounded_cp8_v88:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/geometry_audit\", \"source_sha256\": {\"sglang.kernels.ops.attention.flash_mla_sm120_triton\": \"37e6dd6dcab87a812b20a2ea2d35ae01a32cdb2e8dd67fa0ebbf799873c1e4a7\", \"sglang.srt.models.deepseek_v4_mhc\": \"bf2d1eeacaf864f7df1f554bd897834b31b01a76641b0d33684517203d557734\"}}}, {\"name\": \"historical_index_order\", \"target_modules\": [\"\"], \"hook_factory\": \"index_order_runtime_0522_v23:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/index_order_audit\"}}, {\"name\": \"cake_megamoe\", \"target_modules\": [\"\"], \"hook_factory\": \"megamoe_model_runtime_v99:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/megamoe_audit\", \"model_sha256\": \"94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968\", \"adapter_sha256\": \"f7ee3c529d417398c0f924eaa54c6fae0a7c3d02d82fb46253321c53a22d8cb8\"}}, {\"name\": \"dense_schedule\", \"target_modules\": [\"\"], \"hook_factory\": \"dense_schedule_0522_c32_v34:make_hook\", \"config\": {\"table\": \"/results/diagnostic/dense_choices_0522_v29.json\", \"control\": \"/results/logits_control.json\", \"output\": \"/results/dense_audit\"}}, {\"name\": \"attention_epilogue\", \"target_modules\": [\"\"], \"hook_factory\": \"attention_epilogue_runtime_0522_cp8_v39:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/epilogue_audit\", \"table\": \"/results/diagnostic/attention_epilogue_v49_choices.json\"}}, {\"name\": \"bounded_replay_observer\", \"target_modules\": [\"\"], \"hook_factory\": \"bounded_cp8_megamoe_observer_v99:make_hook\", \"config\": {\"control\": \"/results/logits_control.json\", \"output\": \"/results/bounded_replay_audit\", \"model_sha256\": \"94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968\"}}]"
+  ],
+  "hooks": [
+    {
+      "name": "final_logits_capture_0522",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "final_logits_capture_0522_cp8_dense_quantwire_epilogue_v39:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/final_logits"
+      }
+    },
+    {
+      "name": "historical_attention",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "cached_flashinfer_bounded_c32_v92:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/historical_attention",
+        "selection": "/results/diagnostic/tc_head_tiles_v32_selection.json",
+        "selection_sha256": "11b6ea8612d85cbefee19fd1b2d68793ed4368a976dd4e2710680c5191183009",
+        "guard_exponent": 20,
+        "pv_dimension_block": 128,
+        "pv_num_warps": 4,
+        "flashinfer_selection": "/results/diagnostic/flashinfer_bounded_c32_selection_v92.json",
+        "flashinfer_manifest": "/results/diagnostic/flashinfer071_native_v44_cpu_manifest.json"
+      }
+    },
+    {
+      "name": "fixed_reduce_mhc",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "reduce_mhc_bounded_cp8_v88:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/geometry_audit",
+        "source_sha256": {
+          "sglang.kernels.ops.attention.flash_mla_sm120_triton": "37e6dd6dcab87a812b20a2ea2d35ae01a32cdb2e8dd67fa0ebbf799873c1e4a7",
+          "sglang.srt.models.deepseek_v4_mhc": "bf2d1eeacaf864f7df1f554bd897834b31b01a76641b0d33684517203d557734"
+        }
+      }
+    },
+    {
+      "name": "historical_index_order",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "index_order_runtime_0522_v23:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/index_order_audit"
+      }
+    },
+    {
+      "name": "cake_megamoe",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "megamoe_model_runtime_v99:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/megamoe_audit",
+        "model_sha256": "94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968",
+        "adapter_sha256": "f7ee3c529d417398c0f924eaa54c6fae0a7c3d02d82fb46253321c53a22d8cb8"
+      }
+    },
+    {
+      "name": "dense_schedule",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "dense_schedule_0522_c32_v34:make_hook",
+      "config": {
+        "table": "/results/diagnostic/dense_choices_0522_v29.json",
+        "control": "/results/logits_control.json",
+        "output": "/results/dense_audit"
+      }
+    },
+    {
+      "name": "attention_epilogue",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "attention_epilogue_runtime_0522_cp8_v39:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/epilogue_audit",
+        "table": "/results/diagnostic/attention_epilogue_v49_choices.json"
+      }
+    },
+    {
+      "name": "bounded_replay_observer",
+      "target_modules": [
+        ""
+      ],
+      "hook_factory": "bounded_cp8_megamoe_observer_v99:make_hook",
+      "config": {
+        "control": "/results/logits_control.json",
+        "output": "/results/bounded_replay_audit",
+        "model_sha256": "94ad7541a3a7bc9a13c8d0b4ef57ea82de71a6281166c851d028281569cac968"
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+---
+title: "Production Request Tracing"
+metatags:
+    description: "SGLang OpenTelemetry tracing: Jaeger visualization, trace context propagation, PD disaggregation support."
+---
+SGLang exports request trace data based on the OpenTelemetry Collector. You can enable tracing by adding the `--enable-trace` and configure the OpenTelemetry Collector endpoint using `--otlp-traces-endpoint` when launching the server.
+
+You can find example screenshots of the visualization in https://github.com/sgl-project/sglang/issues/8965.
+
+## Per-request lifecycle logs (without tracing)
+
+For the Python generation path, start the worker with `--log-requests
+--log-requests-lifecycle --log-requests-level 0 --log-requests-format json`.
+Level 0 omits prompt and output text. Neither Prometheus metrics nor an OTLP
+collector is required. Alternatively, send the following to **each P and D
+service's admin endpoint**, using its admin credentials if configured:
+
+```bash
+curl -fsS -X POST "$WORKER/configure_logging" -H 'Content-Type: application/json' \
+  -d '{"log_requests":true,"log_requests_lifecycle":true,"log_requests_level":0,"log_requests_format":"json"}'
+```
+
+To stop collecting for new requests, post `{"log_requests_lifecycle":false}`.
+The decision travels with each admitted request. Turning off the master
+`log_requests` switch also suppresses subsequent finish logs. No timings are
+added to the inference response. In multi-HTTP-worker mode, a runtime update
+is distributed to the worker processes; do not treat it as a barrier for
+requests already arriving.
+
+Read the `lifecycle` field on `request.finished` (`Finish:` in text logs).
+Join by `rid` within a worker and `bootstrap_room` across a PD pair:
+
+- `api`: input preparation, dispatch, first output observed locally and
+  completion, in milliseconds. `first_output_ms` measures observation at the
+  TokenizerManager, **not** scheduler token generation or client TTFT.
+  `request_ttft_ms` uses the existing server first-token timestamp; check
+  `first_token_source`. For non-streamed output without scheduler backfill,
+  the first observed output can be the final batch, so it cannot establish
+  token-generation TTFT. `request_tpot_ms` is the server's per-request mean
+  over `completion_tokens - 1`, omitted when not measurable.
+- `scheduler.state_ms`: cumulative wall time in each visited state, including
+  repeated visits. P distinguishes bootstrap, waiting, prefill and inflight;
+  D distinguishes preallocation, allocation wait, transfer wait, waiting,
+  prebuilt and decode. `scheduler.stage_history` lists every stage entry in
+  order as `{"stage": "waiting_queue", "timestamp_ns": ...}`. The first entry
+  is `prepare`, and the last is `finished` or `aborted`. Re-entering a stage
+  appends another entry; remaining in it for multiple tokens does not. This
+  replaces `first_milestone_ms`. The list grows with transitions, not tokens.
+  Optional chunk, iteration, retry, retraction and storage-wait fields explain
+  tails. Storage waits can overlap queue residence. Decode step intervals
+  include scheduling gaps and are not GPU kernel times.
+- `output`: first, total, max (milliseconds) and count per observed stage:
+  scheduler to detokenizer, detokenizer batch processing and pre-send wait,
+  detokenizer to tokenizer, tokenizer receive to row ready, oldest buffered
+  output to generator drain, and drain to response ready. IPC includes
+  serialization, routing, deserialization and queues. Direct token-ID delivery
+  records a direct hop rather than a fictitious detokenizer stage. Counts are
+  **messages or drains**, not tokens. Unmeasurable cross-clock spans are omitted.
+- On supported HTTP generation routes, `request.http_finished` records one
+  local ASGI send summary per response, not per token. Join `rids` to the
+  request logs. `first_handoff_to_first_body_ms` measures the gap to the first
+  nonempty body for a single request when no preamble preceded its handoff.
+  `body_send_wait_max_ms` and `body_send_wait_total_ms` include empty and
+  interrupted body sends; `terminal_body_send_end_ms` requires a successful
+  final send. Even a successful send does not establish arrival at the router.
+
+These are completion summaries, not a live state stream. Compare the **same
+tail requests** with normal requests; P and D run concurrently, API and output
+timings overlap, and batch work is shared. Do not add their durations or p99s.
+
+### Live scheduler transitions
+
+Start with `--log-requests-transitions` or send the following to **each P and D
+worker service**, not the router. Set the value to `false` to turn it off.
+
+```bash
+curl -fsS -X POST "$WORKER/configure_logging" -H 'Content-Type: application/json' \
+  -d '{"log_requests_transitions":true}'
+```
+
+This switch defaults to off, is independent of `log_requests` and
+`log_requests_lifecycle`, and is snapshotted at admission. Look for
+`request.transition` in the **scheduler process INFO logs** (JSON event,
+irrespective of tokenizer request log format or target). Each record has `rid`,
+`bootstrap_room`, `role`, `from`, `to`, `prev_ms` (time spent on this visit to
+`from`), `elapsed_ms` (since this role's scheduler received the request), and
+`timestamp_ns` (Unix epoch nanoseconds at stage entry, not log emission time).
+The same entry has the same timestamp in `stage_history`. Timestamps use a
+fixed per-request wall-clock anchor; P and D retain their own host clocks.
+For calibrated PD logs, the scheduler also records its `clock_id` and the
+request's `bootstrap_addr` when available. Decode may include a `prefill_clock`
+sample here or in `request.finished.lifecycle.scheduler`. A cold first
+transition can lack a sample that appears later in the same request.
+With only live transitions enabled, the scheduler does not retain the list.
+Only the output-owning rank of the request's shard logs. Repeated decode steps
+in the same state do not log; leaving and re-entering that state does.
+
+`to: finished` or `to: aborted` is local to the scheduler role. Queue rejection
+can log `aborted` without a normal output batch; `status_code` is included
+when available. Previously emitted transitions remain visible if a request
+stalls or a process dies, but no terminal event can be guaranteed after a crash.
+This does not trace router or detokenizer transitions; use `lifecycle.output`
+above for the internal output-chain timings.
+
+### Prefill admission scans
+
+To inspect what each prefill scheduler shard admits, send this to each
+**prefill service's admin endpoint**, not the router:
+
+```bash
+curl -fsS -X POST "$WORKER/configure_logging" -H 'Content-Type: application/json' \
+  -d '{"log_prefill_admission":true}'
+```
+
+Look for `DP_ADMISSION` in the scheduler logs. Each record describes a scan
+of the waiting queue, including scans that admit nothing. `after_fct` is the
+counter of the last launched forward; it does not mean this scan launched the
+next forward. Only the representative rank of each shard emits the record.
+
+Collection defaults to off. Post `{"log_prefill_admission":false}` to stop;
+omitting the field leaves the current setting unchanged. Neither request
+logging nor a change to the process log level is required to toggle collection.
+HTTP 200 means the update was submitted, not that every rank has applied it.
+
+### Inspect a bootstrap room offline
+
+From the repository root, pass the worker log files to the standalone Python
+script (Python 3.8+, no SGLang installation required). The shell can expand
+multiple files per role; rotated `.gz` files are supported.
+
+```bash
+python3 scripts/inspect_pd_lifecycle.py list --prefill prefill*.log --decode decode*.log
+python3 scripts/inspect_pd_lifecycle.py list --status partial --decode decode*.log
+python3 scripts/inspect_pd_lifecycle.py show 3745916768888812899 --prefill prefill*.log --decode decode*.log
+python3 scripts/inspect_pd_lifecycle.py show 3745916768888812899 --source transition --prefill prefill*.log --decode decode*.log
+python3 scripts/inspect_pd_lifecycle.py show 3745916768888812899 --prefill prefill*.log --decode decode*.log --html room.html
+```
+
+Add `--html PATH` to `show` to save the same timeline as a standalone HTML
+report **in addition to** the terminal output. Open the file directly in a
+browser; no server or internet connection is needed. The path must be new.
+Prefill and Decode share one interval scale only when their clocks are aligned.
+The report includes request IDs and timing metadata; share it accordingly.
+
+`complete` describes **scheduler evidence**, not request success: both roles
+have one unambiguous stream from `prepare` to `finished` or `aborted`, with no
+observed gap. A receive-only record, missing worker, broken transition chain,
+or several RIDs on the same role makes a room `partial`. Rooms with no
+identifying record in the supplied logs cannot be discovered. Use
+`--status complete` or `--status partial` to filter the list.
+
+`list` and `show` color interactive terminals by default: cyan for prefill
+role labels and intervals, magenta for decode, green for `complete` or `finished`,
+red for `aborted`, and yellow for incomplete or ambiguous evidence. Pipes and files
+receive plain text. Use `--color always` for `less -R`, or `--color never` to
+disable styling. Auto mode respects a nonempty `NO_COLOR`.
+
+Both `list` and `show` accept `--source`: `finished` uses only
+`request.finished.lifecycle.scheduler.stage_history`; `transition` uses only
+`request.transition` (`to`, `timestamp_ns`); `merged` (default) combines both.
+Single-source modes never fill gaps from the other source. Coverage uses the
+selected evidence; a known room with none remains visible as `partial`. The
+selector does not hide `state_ms`, `api`, or `output` summaries when present.
+
+`show` displays both roles in **one scheduler timeline table**. With one stream
+per role and usable bootstrap clock evidence, rows are sorted by their nominal
+start on the **shared Prefill time axis**. For example, if P spends 20 ms in
+`prepare` and D spends 12 ms starting 5 ms later, the table reads:
+
+```text
+  role        start ms  in stage ms  interval                      stage
+  PREFILL        0.000       20.000  ============================  prepare
+  DECODE         5.000       12.000         =================     prepare
+  DECODE        17.000            -                         |     finished
+  PREFILL       20.000            -                             |  finished
+```
+
+The earlier D finish does not shorten P's `prepare`. Decode samples the
+Prefill bootstrap service's realtime clock during an existing
+bootstrap exchange, without blocking each request on a clock probe. No GPU
+timer, NTP setup, extra time service, or system clock adjustment is required.
+Prefill is the reference, not an assertion that either host has accurate UTC.
+
+`prefill_clock.offset_ns` is Prefill realtime minus Decode realtime at the
+exchange midpoint (`sampled_at_ns`, in Decode realtime). Only the plotted
+Decode positions get this offset. `+/- error_ns` bounds the sampling
+uncertainty (half the round trip, rounded up; RTT at most 100 ms). Do not
+infer the order of boundaries closer than that uncertainty; it does not
+cover subsequent drift or clock steps. The header shows the bootstrap address,
+sample time and greatest distance to a displayed Decode stage.
+
+The script checks the request's recorded bootstrap addresses when present.
+The bootstrap clock domain (Linux boot ID and time namespace) must match the
+Prefill scheduler's `clock_id`; the two Prefill `wall_minus_mono_ns` anchors
+must agree within 1 ms. Every visible Decode stage must be within 30 s of the
+sample. `--source` selects **stages**, not clock evidence: calibration can come
+from the summary or transitions for the same request. Missing, conflicting,
+or stale evidence leaves `UNALIGNED`, including on older logs. There is still
+one table, sorted by `stream ms` (elapsed since each role/RID's own first
+entry). There are **no interval bars**: row order does not imply cross-host
+order or overlap. If a role has multiple RIDs, its rows use numbered role
+labels mapped to the RIDs above the table; their stages are never joined.
+If you independently measured the offset and error for these hosts during
+this request, `--decode-clock-ns P_MINUS_D ERROR` (integer ns) overrides the
+embedded calibration; never infer it from stage names.
+On the shared axis `start ms` is relative to the earliest calibrated entry;
+`in stage ms` always uses the next entry in the same role and RID, **not the
+next table row**. Bars are rounded to character cells;
+`|` marks an entry without a drawable interval. Do not sum concurrent durations.
+Repeated visits are preserved; a dash means the end is unknown or not applicable,
+and `[gap before entry]` marks a detected break. When logged, `scheduler.state_ms`,
+`api`, and `output` follow the table as per-stream summaries. No HTTP log is needed.
+JSON request logs are recommended;
+the script also understands SGLang's `Receive: obj=` and `Finish: obj=` text
+records. Neither prompts nor generated text are printed.
+
+## Setup Guide
+This section explains how to configure the request tracing and export the trace data.
+1. Install the required packages and tools
+    * install Docker and Docker Compose
+    * install the dependencies
+    ```bash Command
+    # enter the SGLang root directory
+    pip install -e "python[tracing]"
+
+    # or manually install the dependencies using pip
+    pip install opentelemetry-sdk opentelemetry-api opentelemetry-exporter-otlp opentelemetry-exporter-otlp-proto-grpc
+    ```
+
+2. Launch OpenTelemetry collector and Jaeger
+    ```bash Command
+    docker compose -f examples/monitoring/tracing_compose.yaml up -d
+    ```
+
+3. Start your SGLang server with tracing enabled
+    ```bash Command
+    # set env variables
+    export SGLANG_OTLP_EXPORTER_SCHEDULE_DELAY_MILLIS=500
+    export SGLANG_OTLP_EXPORTER_MAX_EXPORT_BATCH_SIZE=64
+    # start the prefill and decode server
+    python -m sglang.launch_server --enable-trace --otlp-traces-endpoint 0.0.0.0:4317 <other option>
+    # start the model-gate-way
+    python -m sglang_router.launch_router --enable-trace --otlp-traces-endpoint 0.0.0.0:4317 <other option>
+    ```
+
+    Replace `0.0.0.0:4317` with the actual endpoint of the OpenTelemetry collector. If you launched the openTelemetry collector with tracing_compose.yaml, the default receiving port is 4317.
+
+    To use the HTTP/protobuf span exporter, set the following environment variable and point to an HTTP endpoint, for example, `http://0.0.0.0:4318/v1/traces`.
+    ```bash Command
+    export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+    ```
+
+
+4. Raise some requests
+5. Observe whether trace data is being exported
+    * Access port 16686 of Jaeger using a web browser to visualize the request traces.
+    * The OpenTelemetry Collector also exports trace data in JSON format to /tmp/otel_trace.json. In a follow-up patch, we will provide a tool to convert this data into a Perfetto-compatible format, enabling visualization of requests in the Perfetto UI.
+
+6. Dynamically adjust trace level
+    The trace level accepts configurable values from `0` to `3`. The meanings of different trace level values are as follows:
+    ```
+    0: disable tracing
+    1: Trace important slices
+    2: Trace all slices except nested ones
+    3: Trace all slices (default)
+    ```
+    **At startup** — set `SGLANG_TRACE_LEVEL` before launching the server:
+    ```bash Command
+    SGLANG_TRACE_LEVEL=2 python -m sglang.launch_server --enable-trace --otlp-traces-endpoint 0.0.0.0:4317 <other options>
+    ```
+
+    **At runtime** — dynamically adjust via HTTP API without restarting:
+    ```bash Command
+    curl http://0.0.0.0:30000/set_trace_level?level=2
+    ```
+    Replace `0.0.0.0:30000` with your actual server address, and replace `level=2` with the level you want to set.
+
+    **Note**: You must set the parameter `--enable-trace`; otherwise, the trace capability will not be enabled regardless of any dynamic adjustments to the trace level.
+
+## Async Tracing (Reducing Performance Overhead)
+
+When batch sizes are large, synchronous OTel span creation can degrade inference throughput due to thread-safe locking and background export threads. Async tracing moves all span creation to a dedicated exporter process via ZMQ, keeping the scheduler and tokenizer hot paths free of OTel overhead.
+
+**Enable async tracing:**
+```bash
+SGLANG_TRACE_ASYNC=1 python -m sglang.launch_server --enable-trace --otlp-traces-endpoint 0.0.0.0:4317 <other options>
+```
+
+**How it works:**
+- A daemon exporter process is started per worker process (scheduler, tokenizer, etc.).
+- The root span is still created in the caller process (one per request, negligible cost), preserving cross-process span linking via `traceparent`.
+- Thread spans and slice spans are buffered as lightweight operation dicts and flushed to the exporter via ZMQ PUSH/PULL.
+- Span IDs are pre-generated in the caller process using `TraceCustomIdGenerator.preset_next_span_id()`, so the exported span tree is identical to synchronous mode.
+- Thread info (scheduler label, TP/DP/PP ranks) is registered once via a callback on `trace_set_thread_info()`.
+
+**Tuning:**
+| Environment Variable | Description | Default |
+| --- | --- | --- |
+| `SGLANG_TRACE_ASYNC` | Enable async tracing | `false` |
+| `SGLANG_TRACE_ASYNC_FLUSH_THRESHOLD` | Max buffered ops before auto-flush | `100` |
+
+## How to add Tracing for slices you're interested in?(API introduction)
+We have already inserted instrumentation points in the tokenizer and scheduler main threads. If you wish to trace additional request execution segments or perform finer-grained tracing, please use the APIs from the tracing package as described below.
+
+**All of the following implementations are done in python/sglang/srt/observability/req_time_stats.py. If you want to add another slice, please do it here.**
+
+1. Initialization
+
+    Every process involved in tracing during the initialization phase should execute:
+    ```python Example
+    process_tracing_init(otlp_traces_endpoint, server_name)
+    ```
+    The otlp_traces_endpoint is obtained from the arguments, and you can set server_name freely, but it should remain consistent across all processes.
+
+    Every thread involved in tracing during the initialization phase should execute:
+    ```python Example
+    trace_set_thread_info("thread label", tp_rank, dp_rank)
+    ```
+    The "thread label" can be regarded as the name of the thread, used to distinguish different threads in the visualization view.
+
+2. Create a trace context for a request
+    Each request needs to call `TraceReqContext()` to initialize a request context, which is used to generate slice spans and record request stage info. You can either store it within the request object or maintain it as a global variable.
+
+3. Mark the beginning and end of a request
+    ```
+    trace_ctx.trace_req_start().
+    trace_ctx.trace_req_finish()
+    ```
+    trace_req_start() and trace_req_finish() must be called within the same process, for example, in the tokenizer.
+
+4. Add tracing for a slice
+
+    * Add slice tracing normally:
+        ```python Example
+        trace_ctx.trace_slice_start(RequestStage.TOKENIZER.stage_name)
+        trace_ctx.trace_slice_end(RequestStage.TOKENIZER.stage_name)
+
+        or
+        trace_ctx.trace_slice(slice: TraceSliceContext)
+        ```
+
+    - The end of the last slice in a thread must be marked with thread_finish_flag=True, or explicitly call trace_ctx.abort(); otherwise, the thread's span will not be properly generated.
+        ```python Example
+        trace_ctx.slice_end(RequestStage.D.stage_name, thread_finish_flag = True)
+        trace_ctx.abort()
+        ```
+
+5. When the request execution flow transfers to another thread, the thread context needs to be explicitly rebuilt.
+    - receiver: Execute the following code after receiving the request via ZMQ
+        ```python Example
+        trace_ctx.rebuild_thread_context()
+        ```
+
+## How to Extend the Tracing Framework to Support Complex Tracing Scenarios
+
+The currently provided tracing package still has potential for further development. If you wish to build more advanced features upon it, you must first understand its existing design principles.
+
+The core of the tracing framework's implementation lies in the design of the span structure and the trace context. To aggregate scattered slices and enable concurrent tracking of multiple requests, we have designed a three-level trace context structure or span structure: `TraceReqContext`, `TraceThreadContext` and `TraceSliceContext`. Their relationship is as follows:
+```
+TraceReqContext (req_id="req-123")
+├── TraceThreadContext(thread_label="scheduler", tp_rank=0)
+|     └── TraceSliceContext(slice_name="prefill")
+|
+└── TraceThreadContext(thread_label="scheduler", tp_rank=1)
+      └── TraceSliceContext(slice_name="prefill")
+```
+
+Each traced request maintains a global `TraceReqContext` and creates a corresponding request span. For every thread that processes the request, a `TraceThreadContext` is recorded and a thread span is created. The `TraceThreadContext` is nested within the `TraceReqContext`, and each currently traced code slice—potentially nested—is stored in its associated `TraceThreadContext`.
+
+In addition to the above hierarchy, each slice also records its previous slice via Span.add_link(), which can be used to trace the execution flow.

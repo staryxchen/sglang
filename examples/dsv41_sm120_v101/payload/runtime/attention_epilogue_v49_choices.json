@@ -1,0 +1,412 @@
+{
+  "source_sha256": "37e6dd6dcab87a812b20a2ea2d35ae01a32cdb2e8dd67fa0ebbf799873c1e4a7",
+  "candidate_sha256": "29d2f27658e69f020f2f7bc4c9849da1bb5bfee5aafb7eb051593ad5503f86ab",
+  "source_report_sha256": "96a0619206d9cd158b27b2651d97d73c51b545ebe49c00dd05ad57e319b0a78b",
+  "choices": [
+    {
+      "key": "sink_2048_1_64_512",
+      "kind": "sink",
+      "block": 1024,
+      "shapes": {
+        "out": [
+          2048,
+          1,
+          64,
+          512
+        ],
+        "lse": [
+          2048,
+          1,
+          64
+        ],
+        "attn_sink": [
+          64
+        ]
+      },
+      "strides": {
+        "out": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse": [
+          64,
+          64,
+          1
+        ],
+        "attn_sink": [
+          1
+        ]
+      },
+      "dtypes": {
+        "out": "torch.bfloat16",
+        "lse": "torch.float32",
+        "attn_sink": "torch.float32"
+      }
+    },
+    {
+      "key": "merge_2048_1_64_512",
+      "kind": "merge",
+      "block": 1024,
+      "shapes": {
+        "out1": [
+          2048,
+          1,
+          64,
+          512
+        ],
+        "lse1": [
+          2048,
+          1,
+          64
+        ],
+        "out2": [
+          2048,
+          1,
+          64,
+          512
+        ],
+        "lse2": [
+          2048,
+          1,
+          64
+        ]
+      },
+      "strides": {
+        "out1": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse1": [
+          64,
+          64,
+          1
+        ],
+        "out2": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse2": [
+          64,
+          64,
+          1
+        ]
+      },
+      "dtypes": {
+        "out1": "torch.bfloat16",
+        "lse1": "torch.float32",
+        "out2": "torch.bfloat16",
+        "lse2": "torch.float32"
+      }
+    },
+    {
+      "key": "sink_512_1_64_512",
+      "kind": "sink",
+      "block": 1024,
+      "shapes": {
+        "out": [
+          512,
+          1,
+          64,
+          512
+        ],
+        "lse": [
+          512,
+          1,
+          64
+        ],
+        "attn_sink": [
+          64
+        ]
+      },
+      "strides": {
+        "out": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse": [
+          64,
+          64,
+          1
+        ],
+        "attn_sink": [
+          1
+        ]
+      },
+      "dtypes": {
+        "out": "torch.bfloat16",
+        "lse": "torch.float32",
+        "attn_sink": "torch.float32"
+      }
+    },
+    {
+      "key": "merge_512_1_64_512",
+      "kind": "merge",
+      "block": 1024,
+      "shapes": {
+        "out1": [
+          512,
+          1,
+          64,
+          512
+        ],
+        "lse1": [
+          512,
+          1,
+          64
+        ],
+        "out2": [
+          512,
+          1,
+          64,
+          512
+        ],
+        "lse2": [
+          512,
+          1,
+          64
+        ]
+      },
+      "strides": {
+        "out1": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse1": [
+          64,
+          64,
+          1
+        ],
+        "out2": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse2": [
+          64,
+          64,
+          1
+        ]
+      },
+      "dtypes": {
+        "out1": "torch.bfloat16",
+        "lse1": "torch.float32",
+        "out2": "torch.bfloat16",
+        "lse2": "torch.float32"
+      }
+    },
+    {
+      "key": "sink_1536_1_64_512",
+      "kind": "sink",
+      "block": 1024,
+      "shapes": {
+        "out": [
+          1536,
+          1,
+          64,
+          512
+        ],
+        "lse": [
+          1536,
+          1,
+          64
+        ],
+        "attn_sink": [
+          64
+        ]
+      },
+      "strides": {
+        "out": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse": [
+          64,
+          64,
+          1
+        ],
+        "attn_sink": [
+          1
+        ]
+      },
+      "dtypes": {
+        "out": "torch.bfloat16",
+        "lse": "torch.float32",
+        "attn_sink": "torch.float32"
+      }
+    },
+    {
+      "key": "merge_1536_1_64_512",
+      "kind": "merge",
+      "block": 1024,
+      "shapes": {
+        "out1": [
+          1536,
+          1,
+          64,
+          512
+        ],
+        "lse1": [
+          1536,
+          1,
+          64
+        ],
+        "out2": [
+          1536,
+          1,
+          64,
+          512
+        ],
+        "lse2": [
+          1536,
+          1,
+          64
+        ]
+      },
+      "strides": {
+        "out1": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse1": [
+          64,
+          64,
+          1
+        ],
+        "out2": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse2": [
+          64,
+          64,
+          1
+        ]
+      },
+      "dtypes": {
+        "out1": "torch.bfloat16",
+        "lse1": "torch.float32",
+        "out2": "torch.bfloat16",
+        "lse2": "torch.float32"
+      }
+    },
+    {
+      "key": "sink_1024_1_64_512",
+      "kind": "sink",
+      "block": 1024,
+      "shapes": {
+        "out": [
+          1024,
+          1,
+          64,
+          512
+        ],
+        "lse": [
+          1024,
+          1,
+          64
+        ],
+        "attn_sink": [
+          64
+        ]
+      },
+      "strides": {
+        "out": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse": [
+          64,
+          64,
+          1
+        ],
+        "attn_sink": [
+          1
+        ]
+      },
+      "dtypes": {
+        "out": "torch.bfloat16",
+        "lse": "torch.float32",
+        "attn_sink": "torch.float32"
+      }
+    },
+    {
+      "key": "merge_1024_1_64_512",
+      "kind": "merge",
+      "block": 1024,
+      "shapes": {
+        "out1": [
+          1024,
+          1,
+          64,
+          512
+        ],
+        "lse1": [
+          1024,
+          1,
+          64
+        ],
+        "out2": [
+          1024,
+          1,
+          64,
+          512
+        ],
+        "lse2": [
+          1024,
+          1,
+          64
+        ]
+      },
+      "strides": {
+        "out1": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse1": [
+          64,
+          64,
+          1
+        ],
+        "out2": [
+          32768,
+          32768,
+          512,
+          1
+        ],
+        "lse2": [
+          64,
+          64,
+          1
+        ]
+      },
+      "dtypes": {
+        "out1": "torch.bfloat16",
+        "lse1": "torch.float32",
+        "out2": "torch.bfloat16",
+        "lse2": "torch.float32"
+      }
+    }
+  ],
+  "scope": "Guarded model diagnostic only. Block1024 passed every capture and edge; unknown shape/dtype/stride uses original. Every changed output and LSE compared before serving measurements."
+}
