@@ -1234,9 +1234,33 @@ class FlexKVHybridRadixCache(FlexKVCacheLifecycleMixin, BasePrefixCache):
                 req, prepared_key=key, prepared_match=match, mamba_request_finished=True,
             )
         else:
+            store_up_to = up_to
+            if (
+                self.__dict__.get("_mamba") is not None
+                and os.getenv("FLEXKV_SPARSE_PUBLISH_REACHABLE", "1") != "0"
+            ):
+                # A later lookup can only query floor((len-1)/page)*page, so a
+                # snapshot published at the request end is unreachable. Publish
+                # at the deepest grid boundary a lookup can still reach.
+                grid = int(self._mamba.mamba_checkpoint_grid)
+                # The shortest replay of this path is its original prompt, so
+                # reachability is bounded by that length, not by fill ids that
+                # also carry generated tokens.
+                origin = getattr(req, "origin_input_ids", None)
+                base_len = (
+                    len(origin) if origin is not None
+                    else len(req.full_untruncated_fill_ids)
+                )
+                reachable = ((min(up_to, base_len) - 1) // grid) * grid
+                if 0 < reachable < up_to:
+                    store_up_to = reachable
+                    logger.info(
+                        "[FlexKV] request-end publish depth %d -> %d (grid=%d)",
+                        up_to, reachable, grid,
+                    )
             self._store_prefix(
-                req, req.full_untruncated_fill_ids, up_to=up_to, checkpointed=True,
-                mamba_request_finished=True,
+                req, req.full_untruncated_fill_ids, up_to=store_up_to,
+                checkpointed=True, mamba_request_finished=True,
             )
 
     def _store_swa_branch_point(self, req: Req, branch_len: Optional[int]) -> None:
